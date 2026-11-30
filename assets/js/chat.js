@@ -14,8 +14,8 @@ var ls = { get: function(k){ try { return localStorage.getItem(k); } catch(e){ r
 
 /* ---------- stile ---------- */
 var css = '\
-.sc-btn{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:#0099FF;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,100,200,.6);transition:transform .25s}\
-.sc-btn:hover{transform:scale(1.06)}.sc-btn svg{width:28px;height:28px}\
+.sc-btn{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:16px;border:0;cursor:pointer;background:#141416;color:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 14px 30px -10px rgba(0,100,200,.6);transition:transform .25s}\
+.sc-btn:hover{transform:scale(1.06)}.sc-btn svg{width:28px;height:28px}.sc-btn .sc-logo{width:100%;height:100%;border-radius:16px;background:transparent;object-fit:cover;padding:0;box-sizing:border-box}\
 .sc-btn .sc-dot{position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid #fff}\
 .sc-tip{position:fixed;right:90px;bottom:32px;z-index:60;background:#141416;color:#fff;font:600 .85rem/1.3 "DM Sans",system-ui,sans-serif;padding:9px 13px;border-radius:12px;box-shadow:0 10px 24px -10px rgba(0,0,0,.4);cursor:pointer;animation:scIn .35s ease}\
 .sc-tip:after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:0;border-left-color:#141416}\
@@ -23,7 +23,7 @@ var css = '\
 .sc-p[hidden],.sc-tip[hidden],.sc-pop[hidden]{display:none}\
 @keyframes scIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}\
 .sc-h{display:flex;align-items:center;gap:11px;padding:14px 16px;background:linear-gradient(135deg,#0099FF,#0077cc);color:#fff}\
-.sc-h img{width:38px;height:38px;border-radius:50%;background:#fff;padding:3px}\
+.sc-h img{width:38px;height:38px;border-radius:9px;object-fit:cover;background:#141416}\
 .sc-h b{display:block;font-family:Outfit,sans-serif;font-size:1rem}.sc-h small{font-size:.76rem;opacity:.9}\
 .sc-h small:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#7CFFB2;margin-right:5px}\
 .sc-x{margin-left:auto;background:rgba(255,255,255,.18);border:0;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1.2rem;line-height:1}\
@@ -120,10 +120,10 @@ var NOT = '<p>Su questo non ho una risposta pronta, ma ti risponde una persona i
 
 /* ---------- interfaccia ---------- */
 var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
-var btn = document.createElement('button'); btn.className = 'sc-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Apri l\'assistente'); btn.innerHTML = ICON + '<span class="sc-dot"></span>';
+var btn = document.createElement('button'); btn.className = 'sc-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Apri l\'assistente'); btn.innerHTML = '<img class="sc-logo" src="' + BASE + 'assets/img/favicon-192.png" alt="">' + '<span class="sc-dot"></span>';
 var tip = document.createElement('div'); tip.className = 'sc-tip'; tip.hidden = true; tip.textContent = 'Serve aiuto? Chiedi a me';
 var P = document.createElement('div'); P.className = 'sc-p'; P.hidden = true; P.setAttribute('role', 'dialog'); P.setAttribute('aria-label', 'Assistente studio dgtl');
-P.innerHTML = '<div class="sc-h"><img src="assets/img/logo-sdi.png" alt=""><div><b>Assistente studio dgtl</b><small>Risponde subito</small></div><button class="sc-x" type="button" aria-label="Chiudi">&times;</button></div><div class="sc-m" aria-live="polite"></div><div class="sc-ch"></div><form class="sc-f"><input type="text" placeholder="Scrivi una domanda..." aria-label="Scrivi una domanda" maxlength="200"><button type="submit" aria-label="Invia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>';
+P.innerHTML = '<div class="sc-h"><img src="assets/img/favicon-192.png" alt=""><div><b>Assistente studio dgtl</b><small>Risponde subito</small></div><button class="sc-x" type="button" aria-label="Chiudi">&times;</button></div><div class="sc-m" aria-live="polite"></div><div class="sc-ch"></div><form class="sc-f"><input type="text" placeholder="Scrivi una domanda..." aria-label="Scrivi una domanda" maxlength="200"><button type="submit" aria-label="Invia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>';
 P.innerHTML = fixU(P.innerHTML);
 document.body.appendChild(btn); document.body.appendChild(tip); document.body.appendChild(P);
 var M = P.querySelector('.sc-m'), CH = P.querySelector('.sc-ch'), F = P.querySelector('form'), I = F.querySelector('input');
