@@ -1,127 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <!-- Dominio ufficiale: https://studiodigitalitalia.it (senza www) -->
-
-  <!-- ══ HOMEPAGE ══ -->
-  <url>
-    <loc>https://studiodigitalitalia.it/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <!-- ══ PACCHETTI & PREZZI ══ -->
-  <url>
-    <loc>https://studiodigitalitalia.it/pacchetti.html</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- ══ PORTFOLIO ══ -->
-  <url>
-    <loc>https://studiodigitalitalia.it/portfolio.html</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- ══ HUB SETTORI ══ -->
-  <url>
-    <loc>https://studiodigitalitalia.it/settori.html</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- ══ LANDING SETTORE - SITI WEB PER B&B ══ -->
-  <url>
-    <loc>https://studiodigitalitalia.it/siti-web-bnb.html</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- ══ LANDING SETTORE - SITI WEB PER ONORANZE FUNEBRI ══ -->
-  <url>
-    <loc>https://studiodigitalitalia.it/siti-web-onoranze-funebri.html</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- ══ LANDING SETTORE - SITI WEB PER AGENZIE IMMOBILIARI ══ -->
-  <url>
-    <loc>https://studiodigitalitalia.it/siti-web-agenzie-immobiliari.html</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- ══ LANDING SETTORE - SITI WEB PER AUTOFFICINE ══ -->
-  <url>
-    <loc>https://studiodigitalitalia.it/siti-web-autofficine.html</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- ══ FAQ ══ -->
-  <url>
-    <loc>https://studiodigitalitalia.it/faq.html</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- CHI SIAMO -->
-  <url>
-    <loc>https://studiodigitalitalia.it/chi-siamo.html</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- ══ DEMO PUBBLICA - B&B Dimora dei Colli (esempio di portfolio) ══ -->
-  <url>
-    <loc>https://studiodigitalitalia.it/dimora-dei-colli-demo/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- ══ DEMO PUBBLICA - Onoranze Funebri Serafin (esempio di portfolio) ══ -->
-  <url>
-    <loc>https://studiodigitalitalia.it/onoranze-funebri-serafin-demo/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- ══ DEMO PUBBLICA - Casaviva Immobiliare (esempio di portfolio) ══ -->
-  <url>
-    <loc>https://studiodigitalitalia.it/casaviva-immobiliare-demo/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- ══ DEMO PUBBLICA - Autofficina Meridiana (esempio di portfolio) ══ -->
-  <url>
-    <loc>https://studiodigitalitalia.it/officina-meridiana-demo/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- Escluse intenzionalmente (noindex): privacy.html, termini.html,
-       le vecchie demo single-page e le pagine legali/prenota della demo Dimora. -->
-
-  <url>
-    <loc>https://studiodigitalitalia.it/realizzazione-siti-web-vicenza.html</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
+  <url><loc>https://studiodigitalitalia.it/</loc><lastmod>2026-11-30</lastmod><priority>1.0</priority></url>
+  <url><loc>https://studiodigitalitalia.it/settori.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://studiodigitalitalia.it/portfolio.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://studiodigitalitalia.it/pacchetti.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://studiodigitalitalia.it/chi-siamo.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://studiodigitalitalia.it/faq.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://studiodigitalitalia.it/realizzazione-siti-web-vicenza.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://studiodigitalitalia.it/realizzazione-siti-web-schio.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://studiodigitalitalia.it/realizzazione-siti-web-bassano-del-grappa.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://studiodigitalitalia.it/realizzazione-siti-web-thiene.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://studiodigitalitalia.it/realizzazione-siti-web-arzignano.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://studiodigitalitalia.it/realizzazione-siti-web-montecchio-maggiore.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://studiodigitalitalia.it/realizzazione-siti-web-valdagno.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://studiodigitalitalia.it/siti-web-bnb.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://studiodigitalitalia.it/siti-web-onoranze-funebri.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://studiodigitalitalia.it/siti-web-agenzie-immobiliari.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://studiodigitalitalia.it/siti-web-autofficine.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
 </urlset>
