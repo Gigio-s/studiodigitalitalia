@@ -1025,3 +1025,36 @@ html[data-v="1"] .brand .logo-img { height: 70px; max-width: 76px; }
 }
 @media (max-width: 640px) { .dtxt { font-size: .72rem; line-height: 1.25; } }
 @media (max-width: 370px) { .dtxt { display: none; } .demo-bar { justify-content: flex-end; } }
+
+/* =========================================================
+   10/12: meno commerciale, meno pulsanti, icona WhatsApp
+   ========================================================= */
+a.more { font-weight: 700; text-decoration: none; color: var(--brand); border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
+a.more::after { content: " →"; }
+a.more:hover { color: var(--accent); }
+.card a.more { border-bottom: 0; padding: 0; }
+.card a.more::after { content: none; }
+.card .more::after { content: " →"; }
+.hero-link { margin: 14px 0 0; }
+.hero-link a { font-weight: 700; color: var(--brand); text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
+html[data-v="4"] .hero3d .hero-link a { color: #fff; }
+.hero3d .qual { margin-top: 22px; }
+html[data-v="3"] .hero3d .qual { color: var(--muted); }
+a.reco-card, a.prod { text-decoration: none; color: var(--ink); }
+a.reco-card:hover, a.prod:hover { color: var(--ink); }
+.reco-card.soft .cb { padding-bottom: 20px; }
+.l-card strong { font-style: italic; }
+.l-card .sign { display: block; text-align: right; font-family: var(--f-brand, var(--f-head)); color: var(--brand); font-size: 1.05rem; }
+a.push { text-decoration: none; color: var(--ink); grid-template-columns: auto 1fr auto; transition: background .2s; }
+a.push:hover { background: var(--bg-alt); color: var(--ink); }
+a.push .go { font-size: 1.4rem; color: var(--brand); font-weight: 700; padding-right: 6px; }
+.wa-ic { display: block; }
+.socials a .wa-ic { width: 20px; height: 20px; }
+.contact-list .ic.wa, .lk .ic.wa { background: #25d366; color: #fff; }
+.lk .ic.wa .wa-ic { width: 28px; height: 28px; }
+@media (max-width: 640px) {
+  .mbar { grid-template-columns: 1fr auto; }
+  .mb-c { display: grid; place-items: center; width: 52px; }
+  .mb-c .wa-ic { width: 26px; height: 26px; }
+  a.push { grid-template-columns: auto 1fr auto; }
+}
