@@ -2,7 +2,7 @@
 (function(){
   var KEY = 'sdi_cookie';
   var CLARITY_ID = 'zs3z810xjn';
-  var GA_ID = ''; // GA4 Measurement ID (es. G-XXXXXXXX): compilare quando pronto
+  var GA_ID = 'GTM-KDRVWSZ5'; // Google tag GA4: contenitore GTM-XXXX oppure Measurement ID G-XXXX
   function get(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
   function set(v){ try { localStorage.setItem(KEY, v); } catch(e){} }
   function loadClarity(){
@@ -11,9 +11,11 @@
   }
   function loadGA(){
     if (!GA_ID || window.__gaLoaded) return; window.__gaLoaded = 1;
-    var s = document.createElement('script'); s.async = 1; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); } window.gtag = gtag;
-    gtag('js', new Date()); gtag('config', GA_ID, { anonymize_ip: true });
+    window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); } window.gtag = gtag; gtag('js', new Date());
+    var s = document.createElement('script'); s.async = 1;
+    s.src = (/^GTM-/.test(GA_ID) ? 'https://www.googletagmanager.com/gtm.js?id=' : 'https://www.googletagmanager.com/gtag/js?id=') + GA_ID;
+    document.head.appendChild(s);
+    if (/^G-/.test(GA_ID)) gtag('config', GA_ID, { anonymize_ip: true });
   }
   function enable(){ loadClarity(); loadGA(); }
   function banner(){
