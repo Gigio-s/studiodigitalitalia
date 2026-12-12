@@ -5,6 +5,7 @@ var C = {"kb": [{"q": "Quanto costa un sito web?", "a": "<p>Tre pacchetti, prezz
 // percorso base del sito (serve sulla pagina 404, che si apre a qualsiasi profondita')
 var me = document.currentScript || document.querySelector('script[src*="chat.js"]');
 var BASE = me ? me.src.replace(/assets\/js\/chat\.js.*$/, '') : '';
+try{ var _cs=document.createElement('script'); _cs.src=BASE+'assets/js/consent.js?v=20261212'; _cs.defer=true; document.head.appendChild(_cs); }catch(e){}
 function fixU(h){ return String(h).replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/)/g, '$1="' + BASE); }
 var HOME = /stile-pryzm\.html/.test(location.pathname) ? 'stile-pryzm.html' : 'index.html';
 var onHome = !!document.getElementById('contatti') && /(^\/$|index\.html|stile-pryzm\.html|\/$)/.test(location.pathname);
