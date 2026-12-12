@@ -381,7 +381,7 @@ body.in .ar-hero{padding:92px 0 4px}body.in .ar-hero p,body.in .ar-hero .eyebrow
     <div style="margin-top:12px"><button class="btn-main" type="submit">Entra</button></div><p class="form-msg" id="gloginmsg"></p></form>
   </div>
   <div id="gapp" hidden>
-    <div class="g-head"><h1>Gestione area clienti</h1><div class="gtabs"><button class="gtab on" data-t="c">Clienti</button><button class="gtab" data-t="r">Richieste<b id="rcount"></b></button><button class="gtab" data-t="d">Demo interne</button><button class="btn-sm" id="gout">Esci</button></div></div>
+    <div class="g-head"><h1>Gestione area clienti</h1><div class="gtabs"><button class="gtab on" data-t="c">Clienti</button><button class="gtab" data-t="r">Richieste<b id="rcount"></b></button><button class="gtab" data-t="d">Demo interne</button><button class="gtab" data-t="s">SDI</button><button class="btn-sm" id="gout">Esci</button></div></div>
     <p class="form-msg" id="gmsg"></p>
     <div id="pclienti" class="g-grid">
       <div><button class="btn-main" id="gnew" style="margin-bottom:10px">+ Nuovo cliente</button><div class="gl" id="glist"></div></div>
@@ -444,6 +444,40 @@ body.in .ar-hero{padding:92px 0 4px}body.in .ar-hero p,body.in .ar-hero .eyebrow
       </div>
       <div class="dm-grid" id="dlist"></div>
     </div>
+    <style>
+    .sdi-drop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:16px;border:1.5px dashed var(--line2);border-radius:14px;background:rgba(0,153,255,.03)}
+    .sdi-drop.over{border-color:var(--accent);background:rgba(0,153,255,.08)}
+    .sdi-drop .hint{font-size:.82rem;color:var(--muted);flex:1;min-width:160px}
+    .sdi-files{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+    .sdi-f{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;padding:7px 11px;border:1px solid var(--line2);border-radius:9px;background:var(--dcard,#fff)}
+    .sdi-f em{font-style:normal;color:var(--muted)}
+    .sdi-kpis{grid-template-columns:repeat(4,1fr)}
+    .sdi-chart{position:relative;height:260px;margin-top:16px}
+    .sdi-sugs{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+    .sdi-sug{border:1px solid var(--line2);border-left:4px solid var(--muted);border-radius:12px;padding:14px 16px}
+    .sdi-sug.alta{border-left-color:#e4572e}.sdi-sug.media{border-left-color:#f0a202}.sdi-sug.bassa{border-left-color:#0099FF}
+    .sdi-sug-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .sdi-sug-h b{font-family:var(--head);font-size:1rem}
+    .sdi-lv{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.06);color:#555}
+    .sdi-sug.alta .sdi-lv{background:rgba(228,87,46,.12);color:#c2410c}.sdi-sug.media .sdi-lv{background:rgba(240,162,2,.14);color:#b45309}
+    .sdi-sug p{font-size:.88rem;color:#444;margin:8px 0 0;line-height:1.5}
+    .sdi-sug ul{margin:8px 0 0;padding-left:18px;font-size:.84rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+    @media(max-width:620px){.sdi-kpis{grid-template-columns:1fr 1fr}.sdi-chart{height:220px}}
+    </style>
+    <div id="psdi" hidden>
+      <div class="ar-card">
+        <h2>Analisi dati SDI</h2>
+        <p class="ar-muted">Solo per noi. Carica gli export di Google Search Console (ZIP o CSV) e/o di Google Analytics 4 (CSV): leggo i numeri, faccio i grafici e ti dico dove conviene migliorare. I file restano sul tuo browser, non vengono caricati da nessuna parte.</p>
+        <div class="sdi-drop" id="sdiDrop">
+          <input type="file" id="sdiFile" accept=".zip,.csv" multiple hidden>
+          <button class="btn-main" type="button" id="sdiPick" style="width:auto;padding:12px 20px">Carica file</button>
+          <span class="hint">Trascina qui i file o clicca. Puoi caricarne pi&ugrave; di uno: ZIP di Search Console, CSV query/pagine/date, CSV di GA4.</span>
+          <button class="btn-sm" type="button" id="sdiClear" hidden>Pulisci</button>
+        </div>
+        <div id="sdiFiles" class="sdi-files"></div>
+      </div>
+      <div id="sdiOut"></div>
+    </div>
   </div>
 </div></section>
 
@@ -459,6 +493,8 @@ body.in .ar-hero{padding:92px 0 4px}body.in .ar-hero p,body.in .ar-hero .eyebrow
     <div class="fb"><span>© 2026 studio dgtl · P.IVA 04400570240</span></div>
   </div>
 </footer><!--/DGTL-FT-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="assets/js/sdi.js?v=202611191520"></script>
 <script>
 const API = 'https://vdwuradyigrqbtkblzzk.supabase.co/functions/v1/area-clienti';
@@ -891,7 +927,7 @@ $('#gnewcode').onclick = async () => { if (!SEL || !confirm('Il codice attuale s
 $('#gdel').onclick = async () => { if (!SEL || !confirm('Eliminare definitivamente il cliente e le sue richieste?')) return; try { await call({ azione:'elimina', id:SEL }); SEL = null; await load(); newForm(); flash('Cliente eliminato.'); } catch(e){ flash(e.message, true); } };
 $('#gcopy').onclick = () => { navigator.clipboard.writeText($('#gcodev').textContent).then(() => flash('Codice copiato.')); };
 $('#gnew').onclick = newForm;
-document.querySelectorAll('.gtab').forEach(t => t.onclick = () => { document.querySelectorAll('.gtab').forEach(x => x.classList.toggle('on', x === t)); $('#pclienti').hidden = t.dataset.t !== 'c'; $('#prich').hidden = t.dataset.t !== 'r'; $('#pdemo').hidden = t.dataset.t !== 'd'; if (t.dataset.t === 'd') renderInt(); });
+document.querySelectorAll('.gtab').forEach(t => t.onclick = () => { document.querySelectorAll('.gtab').forEach(x => x.classList.toggle('on', x === t)); $('#pclienti').hidden = t.dataset.t !== 'c'; $('#prich').hidden = t.dataset.t !== 'r'; $('#pdemo').hidden = t.dataset.t !== 'd'; $('#psdi').hidden = t.dataset.t !== 's'; if (t.dataset.t === 'd') renderInt(); if (t.dataset.t === 's') sdiInit(); });
 function logout(){ try { sessionStorage.removeItem('sdi_adm'); } catch(e){} ADM = ''; $('#gapp').hidden = true; $('#glogin').hidden = false; }
 $('#gout').onclick = logout;
 $('#gform').onsubmit = async e => {
@@ -900,6 +936,207 @@ $('#gform').onsubmit = async e => {
   catch(err){ m.className = 'form-msg err'; m.textContent = err.message; }
 };
 (async () => { let s = null; try { s = sessionStorage.getItem('sdi_adm'); } catch(e){} if (s) { ADM = s; try { await load(); $('#glogin').hidden = true; $('#gapp').hidden = false; newForm(); } catch(e){} } })();
+</script>
+<script>
+/* ===== Analisi dati SDI (solo interno) ===== */
+let SDI_READY = false;
+let SDID = { gscQueries:null, gscPages:null, gscDates:null, ga:{tot:{}, sources:null, trend:null} };
+let SDI_FILES = [];
+let SDI_CHARTS = [];
+
+function sdiInit(){
+  if (SDI_READY) return; SDI_READY = true;
+  const p = $('#psdi');
+  p.querySelector('#sdiPick').onclick = () => p.querySelector('#sdiFile').click();
+  p.querySelector('#sdiFile').onchange = e => sdiHandle(e.target.files);
+  const drop = p.querySelector('#sdiDrop');
+  ['dragover','dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files) sdiHandle(e.dataTransfer.files); });
+  p.querySelector('#sdiClear').onclick = sdiReset;
+}
+
+function sdiReset(){
+  SDID = { gscQueries:null, gscPages:null, gscDates:null, ga:{tot:{}, sources:null, trend:null} };
+  SDI_FILES = [];
+  sdiDestroyCharts();
+  $('#sdiOut').innerHTML = '';
+  $('#sdiFiles').innerHTML = '';
+  $('#sdiClear').hidden = true;
+}
+function sdiDestroyCharts(){ SDI_CHARTS.forEach(c => { try { c.destroy(); } catch(e){} }); SDI_CHARTS = []; }
+
+function sdiNorm(s){ return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim(); }
+function sdiNum(s, asInt){
+  if (typeof s === 'number') return s;
+  let t = String(s == null ? '' : s).replace(/%/g,'').replace(/\s/g,'').trim();
+  if (!t) return 0;
+  if (asInt){ const d = t.replace(/[^\d-]/g,''); return parseInt(d, 10) || 0; }
+  if (t.indexOf(',') > -1 && t.indexOf('.') > -1){ t = t.replace(/\./g,'').replace(',', '.'); }
+  else if (t.indexOf(',') > -1){ t = t.replace(',', '.'); }
+  return parseFloat(t.replace(/[^\d.-]/g,'')) || 0;
+}
+function sdiFmt(n){ return (Math.round(n) || 0).toLocaleString('it-IT'); }
+function sdiPct(x){ return (x*100).toFixed(x < 0.1 ? 2 : 1).replace('.', ',') + '%'; }
+function sdiPos(x){ return x ? x.toFixed(1).replace('.', ',') : '-'; }
+
+function sdiParseCSV(text){
+  text = text.replace(/^﻿/, '');
+  const lines = text.split(/\r\n|\n|\r/).filter(l => l !== '');
+  let start = 0;
+  while (start < lines.length && (lines[start].trim().startsWith('#') || lines[start].trim() === '')) start++;
+  if (start >= lines.length) return null;
+  const hl = lines[start];
+  const counts = { ',':(hl.match(/,/g)||[]).length, ';':(hl.match(/;/g)||[]).length, '\t':(hl.match(/\t/g)||[]).length };
+  let delim = ','; if (counts[';'] > counts[delim]) delim = ';'; if (counts['\t'] > counts[delim]) delim = '\t';
+  function splitLine(line){
+    const out = []; let cur = '', q = false;
+    for (let i=0;i<line.length;i++){ const ch = line[i];
+      if (q){ if (ch === '"'){ if (line[i+1] === '"'){ cur += '"'; i++; } else q = false; } else cur += ch; }
+      else { if (ch === '"') q = true; else if (ch === delim){ out.push(cur); cur = ''; } else cur += ch; } }
+    out.push(cur); return out.map(s => s.trim());
+  }
+  const headers = splitLine(lines[start]);
+  const rows = [];
+  for (let i=start+1;i<lines.length;i++){ if (lines[i].trim().startsWith('#')) continue; const c = splitLine(lines[i]); if (c.length === 1 && c[0] === '') continue; rows.push(c); }
+  return { headers, rows };
+}
+
+function sdiCol(headers, re){ for (let i=0;i<headers.length;i++){ if (re.test(sdiNorm(headers[i]))) return i; } return -1; }
+
+function sdiClassify(tbl, fname){
+  const h = tbl.headers;
+  const cClick = sdiCol(h, /clic|click/), cImpr = sdiCol(h, /impress/), cPos = sdiCol(h, /posiz|position/);
+  const cQuery = sdiCol(h, /quer|parol/), cPage = sdiCol(h, /pagin|page|url/), cDate = sdiCol(h, /data|date|giorno/);
+  const cUsers = sdiCol(h, /utent|users/), cSess = sdiCol(h, /session/), cViews = sdiCol(h, /visualizz|views|screen|page.?view/);
+  const cConv = sdiCol(h, /conversi|conversion|key event|eventi chiave/), cSrc = sdiCol(h, /sorgent|source|medium|canale|channel/);
+  const fn = sdiNorm(fname || '');
+  const isGSC = cClick > -1 && cImpr > -1;
+  if (isGSC && (cQuery > -1 || /quer|parol/.test(fn))){
+    SDID.gscQueries = tbl.rows.map(r => ({ k:r[cQuery>-1?cQuery:0], clicks:sdiNum(r[cClick],1), impr:sdiNum(r[cImpr],1), pos:cPos>-1?sdiNum(r[cPos]):0 })).filter(x=>x.k); return 'GSC query';
+  }
+  if (isGSC && (cPage > -1 || /pagin|page/.test(fn))){
+    SDID.gscPages = tbl.rows.map(r => ({ k:r[cPage>-1?cPage:0], clicks:sdiNum(r[cClick],1), impr:sdiNum(r[cImpr],1), pos:cPos>-1?sdiNum(r[cPos]):0 })).filter(x=>x.k); return 'GSC pagine';
+  }
+  if (isGSC && (cDate > -1 || /data|date|giorno/.test(fn))){
+    SDID.gscDates = tbl.rows.map(r => ({ d:r[cDate>-1?cDate:0], clicks:sdiNum(r[cClick],1), impr:sdiNum(r[cImpr],1) })).filter(x=>x.d).sort((a,b)=>a.d<b.d?-1:1); return 'GSC andamento';
+  }
+  const isGA = cUsers > -1 || cSess > -1 || cViews > -1 || cConv > -1;
+  if (isGA){
+    let kind = [];
+    const num = (r,i)=> i>-1 ? sdiNum(r[i],1) : 0;
+    const t = SDID.ga.tot;
+    tbl.rows.forEach(r => { t.users=(t.users||0)+num(r,cUsers); t.sess=(t.sess||0)+num(r,cSess); t.views=(t.views||0)+num(r,cViews); t.conv=(t.conv||0)+num(r,cConv); });
+    if (cSrc > -1){ SDID.ga.sources = tbl.rows.map(r=>({ k:r[cSrc], v: num(r,cSess) || num(r,cUsers) })).filter(x=>x.k).sort((a,b)=>b.v-a.v); kind.push('sorgenti'); }
+    if (cDate > -1){ SDID.ga.trend = tbl.rows.map(r=>({ d:r[cDate], users:num(r,cUsers), sess:num(r,cSess) })).filter(x=>x.d).sort((a,b)=>a.d<b.d?-1:1); kind.push('andamento'); }
+    return 'GA4' + (kind.length? ' ('+kind.join(', ')+')':'');
+  }
+  return null;
+}
+
+async function sdiHandle(files){
+  const list = Array.from(files || []); if (!list.length) return;
+  const log = $('#sdiFiles');
+  for (const f of list){
+    try {
+      if (/\.zip$/i.test(f.name)){
+        if (typeof JSZip === 'undefined'){ SDI_FILES.push({n:f.name, t:'ZIP non leggibile (libreria non caricata)'}); continue; }
+        const zip = await JSZip.loadAsync(f);
+        const names = Object.keys(zip.files).filter(n => /\.csv$/i.test(n) && !zip.files[n].dir);
+        for (const n of names){ const txt = await zip.files[n].async('string'); const tbl = sdiParseCSV(txt); const kind = tbl ? sdiClassify(tbl, n) : null; SDI_FILES.push({ n: f.name + ' > ' + n.split('/').pop(), t: kind || 'non riconosciuto' }); }
+      } else if (/\.csv$/i.test(f.name)){
+        const txt = await f.text(); const tbl = sdiParseCSV(txt); const kind = tbl ? sdiClassify(tbl, f.name) : null; SDI_FILES.push({ n:f.name, t: kind || 'non riconosciuto' });
+      } else { SDI_FILES.push({ n:f.name, t:'formato non supportato (usa .zip o .csv)' }); }
+    } catch(e){ SDI_FILES.push({ n:f.name, t:'errore lettura' }); }
+  }
+  log.innerHTML = SDI_FILES.map(x => `<div class="sdi-f"><b>${esc(x.n)}</b><em>${esc(x.t)}</em></div>`).join('');
+  $('#sdiClear').hidden = false;
+  sdiRender();
+}
+
+function sdiKpi(span, val, sub){ return `<div class="kpi"><span>${span}</span><b>${val}</b>${sub?`<i>${sub}</i>`:''}</div>`; }
+
+function sdiTotals(){
+  let clicks=0, impr=0;
+  if (SDID.gscDates){ SDID.gscDates.forEach(d=>{clicks+=d.clicks;impr+=d.impr;}); }
+  else if (SDID.gscQueries){ SDID.gscQueries.forEach(d=>{clicks+=d.clicks;impr+=d.impr;}); }
+  let wpos=0, wi=0; (SDID.gscQueries||SDID.gscPages||[]).forEach(r=>{ if(r.pos){ wpos+=r.pos*r.impr; wi+=r.impr; } });
+  return { clicks, impr, ctr: impr? clicks/impr : 0, pos: wi? wpos/wi : 0 };
+}
+
+function sdiTable(rows, label){
+  let h = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>'+label+'</th><th>Clic</th><th>Impr.</th><th>CTR</th><th>Pos.</th></tr></thead><tbody>';
+  rows.forEach(r => { h += `<tr><td>${esc(r.k)}</td><td>${sdiFmt(r.clicks)}</td><td>${sdiFmt(r.impr)}</td><td>${sdiPct(r.impr?r.clicks/r.impr:0)}</td><td>${sdiPos(r.pos)}</td></tr>`; });
+  return h + '</tbody></table></div>';
+}
+
+function sdiSuggest(){
+  const out = [];
+  const Q = SDID.gscQueries || [], P = SDID.gscPages || [];
+  const base = Q.length ? Q : P;
+  let thr = 20; if (base.length){ const arr = base.map(x=>x.impr).sort((a,b)=>a-b); thr = Math.max(20, arr[Math.floor(arr.length*0.7)] || 20); }
+  if (SDID.gscDates && SDID.gscDates.length >= 6){
+    const d = SDID.gscDates, mid = Math.floor(d.length/2);
+    const a = d.slice(0,mid).reduce((s,x)=>s+x.clicks,0), b = d.slice(mid).reduce((s,x)=>s+x.clicks,0);
+    if (a > 0 && b < a*0.85) out.push({ lv:'alta', t:'Clic in calo nel periodo', x:`Nella seconda met&agrave; del periodo i clic sono scesi da circa ${sdiFmt(a)} a ${sdiFmt(b)}. Controlla se &egrave; stagionale o se hai perso posizioni su qualche query.`, items:[] });
+    if (b > a*1.15) out.push({ lv:'bassa', t:'Clic in crescita', x:`Buon segno: i clic sono saliti da circa ${sdiFmt(a)} a ${sdiFmt(b)} nella seconda met&agrave;. Continua su ci&ograve; che sta funzionando.`, items:[] });
+  }
+  let s1 = base.filter(r=>r.impr>=thr && r.pos && r.pos<=10 && (r.clicks/r.impr)<0.02).sort((a,b)=>b.impr-a.impr).slice(0,6);
+  if (s1.length) out.push({ lv:'alta', t:'Esci bene ma non ti cliccano: migliora title e descrizione', x:'Queste voci compaiono tanto su Google (prima pagina) ma prendono pochi clic. Riscrivi title e meta description per renderli pi&ugrave; invitanti.', items:s1.map(r=>`${esc(r.k)} - ${sdiFmt(r.impr)} impr., CTR ${sdiPct(r.clicks/r.impr)}, pos ${sdiPos(r.pos)}`) });
+  let s2 = base.filter(r=>r.impr>=Math.max(15,thr*0.5) && r.pos>=8 && r.pos<=20).sort((a,b)=>b.impr-a.impr).slice(0,6);
+  if (s2.length) out.push({ lv:'media', t:'A un passo dalla prima pagina: spingile', x:'Sei tra la fine della prima pagina e la seconda. Con un po&rsquo; di contenuto in pi&ugrave; o qualche link interno puoi salire e prendere molti pi&ugrave; clic.', items:s2.map(r=>`${esc(r.k)} - ${sdiFmt(r.impr)} impr., pos ${sdiPos(r.pos)}`) });
+  let s3 = base.filter(r=>r.impr>=15 && r.pos && r.pos<=3 && (r.clicks/r.impr)<0.05).sort((a,b)=>b.impr-a.impr).slice(0,5);
+  if (s3.length) out.push({ lv:'media', t:'Sei in cima ma il CTR &egrave; basso', x:'Posizioni alte con pochi clic: spesso &egrave; il title poco chiaro o poco attraente, oppure c&rsquo;&egrave; una scheda o un annuncio sopra di te. Rivedi title e descrizione.', items:s3.map(r=>`${esc(r.k)} - pos ${sdiPos(r.pos)}, CTR ${sdiPct(r.clicks/r.impr)}`) });
+  let s4 = P.filter(r=>r.clicks===0 && r.impr>=10).sort((a,b)=>b.impr-a.impr).slice(0,6);
+  if (s4.length) out.push({ lv:'media', t:'Pagine viste ma mai cliccate', x:'Compaiono su Google ma non ricevono nemmeno un clic. Verifica title e descrizione o se rispondono davvero a quello che cerca chi le trova.', items:s4.map(r=>`${esc(r.k)} - ${sdiFmt(r.impr)} impr.`) });
+  const g = SDID.ga.tot;
+  if (g && (g.sess||g.users)){
+    if (g.conv!=null && g.sess){ const cr = g.conv/g.sess; out.push({ lv: cr<0.01?'media':'bassa', t:'Tasso di conversione', x:`Su circa ${sdiFmt(g.sess)} sessioni hai ${sdiFmt(g.conv)} conversioni (${sdiPct(cr)}). ${cr<0.01?'&Egrave; basso: controlla che i form funzionino e che ci sia un invito chiaro all&rsquo;azione.':'In linea di massima ok, puoi provare a migliorarlo con inviti all&rsquo;azione pi&ugrave; chiari.'}`, items:[] }); }
+    if (SDID.ga.sources && SDID.ga.sources.length){ const top = SDID.ga.sources.slice(0,3); out.push({ lv:'bassa', t:'Da dove arriva il traffico', x:'Le sorgenti principali di visite. Se dipendi troppo da una sola, conviene diversificare (SEO, Google Business, social).', items:top.map(s=>`${esc(s.k)} - ${sdiFmt(s.v)}`) }); }
+  }
+  if (!out.length) out.push({ lv:'bassa', t:'Nessun suggerimento forte', x:'Dai dati caricati non emergono problemi evidenti, oppure servono pi&ugrave; dati (carica anche query e pagine di Search Console).', items:[] });
+  const rank = { alta:0, media:1, bassa:2 };
+  return out.sort((a,b)=>rank[a.lv]-rank[b.lv]);
+}
+
+function sdiLineChart(canvasId, labels, datasets){
+  if (typeof Chart === 'undefined') return;
+  const el = document.getElementById(canvasId); if (!el) return;
+  SDI_CHARTS.push(new Chart(el, { type:'line', data:{ labels, datasets:datasets.map((d,i)=>({ label:d.label, data:d.data, borderColor:i?'#9aa7b4':'#0099FF', backgroundColor:'transparent', tension:.3, pointRadius:0, borderWidth:2, yAxisID:d.y||'y' })) },
+    options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false}, plugins:{legend:{display:datasets.length>1, position:'bottom'}}, scales:{ y:{ position:'left', beginAtZero:true, grid:{color:'rgba(0,0,0,.05)'} }, y2:{ position:'right', beginAtZero:true, grid:{display:false}, display: datasets.some(d=>d.y==='y2') }, x:{ ticks:{maxTicksLimit:8}, grid:{display:false} } } } }));
+}
+
+function sdiRender(){
+  sdiDestroyCharts();
+  const out = $('#sdiOut');
+  const hasGSC = SDID.gscDates || SDID.gscQueries || SDID.gscPages;
+  const hasGA = SDID.ga.tot && (SDID.ga.tot.sess || SDID.ga.tot.users || SDID.ga.tot.views);
+  if (!hasGSC && !hasGA){ out.innerHTML = '<div class="ar-card"><p class="ar-muted">Nessun dato riconosciuto. Carica lo ZIP di Search Console (o i CSV query/pagine/date) e/o un CSV di Google Analytics 4.</p></div>'; return; }
+  let h = '';
+  if (hasGSC){ const t = sdiTotals();
+    h += '<div class="ar-card" style="margin-top:18px"><h3>Google Search Console</h3><div class="fgrid sdi-kpis">';
+    h += sdiKpi('Clic', sdiFmt(t.clicks)) + sdiKpi('Impressioni', sdiFmt(t.impr)) + sdiKpi('CTR medio', sdiPct(t.ctr)) + sdiKpi('Posizione media', sdiPos(t.pos));
+    h += '</div>';
+    if (SDID.gscDates && SDID.gscDates.length){ h += '<div class="sdi-chart"><canvas id="sdiCh1"></canvas></div>'; }
+    h += '</div>';
+  }
+  if (hasGA){ const g = SDID.ga.tot;
+    h += '<div class="ar-card" style="margin-top:18px"><h3>Google Analytics 4</h3><div class="fgrid sdi-kpis">';
+    h += sdiKpi('Utenti', sdiFmt(g.users||0)) + sdiKpi('Sessioni', sdiFmt(g.sess||0)) + sdiKpi('Pagine viste', sdiFmt(g.views||0)) + sdiKpi('Conversioni', sdiFmt(g.conv||0));
+    h += '</div>';
+    if (SDID.ga.trend && SDID.ga.trend.length){ h += '<div class="sdi-chart"><canvas id="sdiCh2"></canvas></div>'; }
+    h += '</div>';
+  }
+  const sug = sdiSuggest();
+  h += '<div class="ar-card" style="margin-top:18px"><h3>Dove conviene migliorare</h3><div class="sdi-sugs">';
+  sug.forEach(s => { h += `<div class="sdi-sug ${s.lv}"><div class="sdi-sug-h"><span class="sdi-lv">${s.lv==='alta'?'Priorit&agrave; alta':s.lv==='media'?'Da fare':'Nota'}</span><b>${s.t}</b></div><p>${s.x}</p>${s.items&&s.items.length?('<ul>'+s.items.map(i=>`<li>${i}</li>`).join('')+'</ul>'):''}</div>`; });
+  h += '</div></div>';
+  if (SDID.gscQueries && SDID.gscQueries.length){ const top = SDID.gscQueries.slice().sort((a,b)=>b.clicks-a.clicks).slice(0,15); h += '<div class="ar-card" style="margin-top:18px"><h3>Query principali</h3>'+sdiTable(top,'Query')+'</div>'; }
+  if (SDID.gscPages && SDID.gscPages.length){ const top = SDID.gscPages.slice().sort((a,b)=>b.clicks-a.clicks).slice(0,15); h += '<div class="ar-card" style="margin-top:18px"><h3>Pagine principali</h3>'+sdiTable(top,'Pagina')+'</div>'; }
+  out.innerHTML = h;
+  if (SDID.gscDates && SDID.gscDates.length){ const d = SDID.gscDates; sdiLineChart('sdiCh1', d.map(x=>x.d), [{label:'Clic', data:d.map(x=>x.clicks), y:'y'},{label:'Impressioni', data:d.map(x=>x.impr), y:'y2'}]); }
+  if (SDID.ga.trend && SDID.ga.trend.length){ const d = SDID.ga.trend; sdiLineChart('sdiCh2', d.map(x=>x.d), [{label:'Sessioni', data:d.map(x=>x.sess||x.users), y:'y'}]); }
+}
 </script>
 <script src="assets/js/dgtl.js?v=202611191520"></script>
 </body>
