@@ -453,6 +453,9 @@ body.in .ar-hero{padding:92px 0 4px}body.in .ar-hero p,body.in .ar-hero .eyebrow
     .sdi-f em{font-style:normal;color:var(--muted)}
     .sdi-kpis{grid-template-columns:repeat(4,1fr)}
     .sdi-chart{position:relative;height:260px;margin-top:16px}
+    .sdi-gran{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+    .sdi-gb{padding:7px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--dcard,#fff);font:inherit;font-weight:600;font-size:.82rem;color:var(--muted);cursor:pointer}
+    .sdi-gb.on{background:var(--accent);border-color:var(--accent);color:#fff}
     .sdi-sugs{display:flex;flex-direction:column;gap:12px;margin-top:14px}
     .sdi-sug{border:1px solid var(--line2);border-left:4px solid var(--muted);border-radius:12px;padding:14px 16px}
     .sdi-sug.alta{border-left-color:#e4572e}.sdi-sug.media{border-left-color:#f0a202}.sdi-sug.bassa{border-left-color:#0099FF}
@@ -467,7 +470,7 @@ body.in .ar-hero{padding:92px 0 4px}body.in .ar-hero p,body.in .ar-hero .eyebrow
     <div id="psdi" hidden>
       <div class="ar-card">
         <h2>Analisi dati SDI</h2>
-        <p class="ar-muted">Solo per noi. Carica gli export di Google Search Console (ZIP o CSV) e/o di Google Analytics 4 (CSV): leggo i numeri, faccio i grafici e ti dico dove conviene migliorare. I file restano sul tuo browser, non vengono caricati da nessuna parte.</p>
+        <p class="ar-muted">Solo per noi. Carica gli export di Google Search Console (ZIP o CSV) e/o di Google Analytics 4 (CSV): leggo i numeri, faccio i grafici e ti dico dove conviene migliorare. I dati restano salvati su questo browser: non devi ricaricarli ogni volta e, caricando nuovi export, si aggiungono allo storico. I file non vengono caricati da nessuna parte.</p>
         <div class="sdi-drop" id="sdiDrop">
           <input type="file" id="sdiFile" accept=".zip,.csv" multiple hidden>
           <button class="btn-main" type="button" id="sdiPick" style="width:auto;padding:12px 20px">Carica file</button>
@@ -939,13 +942,20 @@ $('#gform').onsubmit = async e => {
 </script>
 <script>
 /* ===== Analisi dati SDI (solo interno) ===== */
+const SDI_KEY = 'sdi_data_v1';
 let SDI_READY = false;
-let SDID = { gscQueries:null, gscPages:null, gscDates:null, ga:{tot:{}, sources:null, trend:null} };
-let SDI_FILES = [];
+let SDI_GRAN = 'g';
 let SDI_CHARTS = [];
+let SDI_FILES = [];
+let STORE = sdiEmpty();
+
+function sdiEmpty(){ return { daily:{}, gaDaily:{}, queries:[], pages:[], gaSources:[], gaTot:{}, updated:null }; }
+function sdiLoad(){ try { const s = localStorage.getItem(SDI_KEY); if (s) STORE = Object.assign(sdiEmpty(), JSON.parse(s)); } catch(e){} }
+function sdiSave(){ try { localStorage.setItem(SDI_KEY, JSON.stringify(STORE)); } catch(e){} }
 
 function sdiInit(){
   if (SDI_READY) return; SDI_READY = true;
+  sdiLoad();
   const p = $('#psdi');
   p.querySelector('#sdiPick').onclick = () => p.querySelector('#sdiFile').click();
   p.querySelector('#sdiFile').onchange = e => sdiHandle(e.target.files);
@@ -953,16 +963,17 @@ function sdiInit(){
   ['dragover','dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
   ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
   drop.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files) sdiHandle(e.dataTransfer.files); });
-  p.querySelector('#sdiClear').onclick = sdiReset;
+  const clr = p.querySelector('#sdiClear'); clr.textContent = 'Cancella dati salvati'; clr.onclick = sdiReset;
+  if (sdiHasData()){ clr.hidden = false; sdiRender(); }
 }
 
+function sdiHasData(){ return Object.keys(STORE.daily).length || Object.keys(STORE.gaDaily).length || STORE.queries.length || STORE.pages.length || (STORE.gaTot && (STORE.gaTot.sess||STORE.gaTot.users||STORE.gaTot.views)); }
+
 function sdiReset(){
-  SDID = { gscQueries:null, gscPages:null, gscDates:null, ga:{tot:{}, sources:null, trend:null} };
-  SDI_FILES = [];
+  if (!confirm('Cancellare i dati salvati della pagina SDI? I file originali restano, ma qui dovrai ricaricarli.')) return;
+  STORE = sdiEmpty(); sdiSave(); SDI_FILES = [];
   sdiDestroyCharts();
-  $('#sdiOut').innerHTML = '';
-  $('#sdiFiles').innerHTML = '';
-  $('#sdiClear').hidden = true;
+  $('#sdiOut').innerHTML = ''; $('#sdiFiles').innerHTML = ''; $('#sdiClear').hidden = true;
 }
 function sdiDestroyCharts(){ SDI_CHARTS.forEach(c => { try { c.destroy(); } catch(e){} }); SDI_CHARTS = []; }
 
@@ -979,6 +990,21 @@ function sdiNum(s, asInt){
 function sdiFmt(n){ return (Math.round(n) || 0).toLocaleString('it-IT'); }
 function sdiPct(x){ return (x*100).toFixed(x < 0.1 ? 2 : 1).replace('.', ',') + '%'; }
 function sdiPos(x){ return x ? x.toFixed(1).replace('.', ',') : '-'; }
+
+function sdiToDate(s){ s = String(s == null ? '' : s).trim(); let m;
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return new Date(s.slice(0,10) + 'T00:00:00');
+  if (/^\d{8}$/.test(s)) return new Date(s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8)+'T00:00:00');
+  if (m = s.match(/^(\d{2})[\/.](\d{2})[\/.](\d{4})$/)) return new Date(m[3]+'-'+m[2]+'-'+m[1]+'T00:00:00');
+  const d = new Date(s); return isNaN(d.getTime()) ? null : d;
+}
+function sdiISO(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function sdiKey(s){ const d = sdiToDate(s); return d ? sdiISO(d) : String(s); }
+function sdiBucket(dstr, g){ const d = sdiToDate(dstr); if (!d) return dstr; const y = d.getFullYear();
+  if (g === 'g') return sdiISO(d);
+  if (g === 's'){ const t = new Date(d); const wd = (t.getDay()+6)%7; t.setDate(t.getDate()-wd); return 'Sett. ' + sdiISO(t); }
+  if (g === 'm') return y + '-' + String(d.getMonth()+1).padStart(2,'0');
+  return y + ' T' + (Math.floor(d.getMonth()/3)+1);
+}
 
 function sdiParseCSV(text){
   text = text.replace(/^﻿/, '');
@@ -1001,10 +1027,9 @@ function sdiParseCSV(text){
   for (let i=start+1;i<lines.length;i++){ if (lines[i].trim().startsWith('#')) continue; const c = splitLine(lines[i]); if (c.length === 1 && c[0] === '') continue; rows.push(c); }
   return { headers, rows };
 }
-
 function sdiCol(headers, re){ for (let i=0;i<headers.length;i++){ if (re.test(sdiNorm(headers[i]))) return i; } return -1; }
 
-function sdiClassify(tbl, fname){
+function sdiClassify(tbl, fname, P){
   const h = tbl.headers;
   const cClick = sdiCol(h, /clic|click/), cImpr = sdiCol(h, /impress/), cPos = sdiCol(h, /posiz|position/);
   const cQuery = sdiCol(h, /quer|parol/), cPage = sdiCol(h, /pagin|page|url/), cDate = sdiCol(h, /data|date|giorno/);
@@ -1013,55 +1038,65 @@ function sdiClassify(tbl, fname){
   const fn = sdiNorm(fname || '');
   const isGSC = cClick > -1 && cImpr > -1;
   if (isGSC && (cQuery > -1 || /quer|parol/.test(fn))){
-    SDID.gscQueries = tbl.rows.map(r => ({ k:r[cQuery>-1?cQuery:0], clicks:sdiNum(r[cClick],1), impr:sdiNum(r[cImpr],1), pos:cPos>-1?sdiNum(r[cPos]):0 })).filter(x=>x.k); return 'GSC query';
-  }
+    P.queries = tbl.rows.map(r => ({ k:r[cQuery>-1?cQuery:0], clicks:sdiNum(r[cClick],1), impr:sdiNum(r[cImpr],1), pos:cPos>-1?sdiNum(r[cPos]):0 })).filter(x=>x.k); return 'GSC query'; }
   if (isGSC && (cPage > -1 || /pagin|page/.test(fn))){
-    SDID.gscPages = tbl.rows.map(r => ({ k:r[cPage>-1?cPage:0], clicks:sdiNum(r[cClick],1), impr:sdiNum(r[cImpr],1), pos:cPos>-1?sdiNum(r[cPos]):0 })).filter(x=>x.k); return 'GSC pagine';
-  }
+    P.pages = tbl.rows.map(r => ({ k:r[cPage>-1?cPage:0], clicks:sdiNum(r[cClick],1), impr:sdiNum(r[cImpr],1), pos:cPos>-1?sdiNum(r[cPos]):0 })).filter(x=>x.k); return 'GSC pagine'; }
   if (isGSC && (cDate > -1 || /data|date|giorno/.test(fn))){
-    SDID.gscDates = tbl.rows.map(r => ({ d:r[cDate>-1?cDate:0], clicks:sdiNum(r[cClick],1), impr:sdiNum(r[cImpr],1) })).filter(x=>x.d).sort((a,b)=>a.d<b.d?-1:1); return 'GSC andamento';
-  }
+    P.dates = tbl.rows.map(r => ({ d:r[cDate>-1?cDate:0], clicks:sdiNum(r[cClick],1), impr:sdiNum(r[cImpr],1) })).filter(x=>x.d); return 'GSC andamento'; }
   const isGA = cUsers > -1 || cSess > -1 || cViews > -1 || cConv > -1;
   if (isGA){
-    let kind = [];
-    const num = (r,i)=> i>-1 ? sdiNum(r[i],1) : 0;
-    const t = SDID.ga.tot;
+    let kind = []; const num = (r,i)=> i>-1 ? sdiNum(r[i],1) : 0; const t = P.gaTot;
     tbl.rows.forEach(r => { t.users=(t.users||0)+num(r,cUsers); t.sess=(t.sess||0)+num(r,cSess); t.views=(t.views||0)+num(r,cViews); t.conv=(t.conv||0)+num(r,cConv); });
-    if (cSrc > -1){ SDID.ga.sources = tbl.rows.map(r=>({ k:r[cSrc], v: num(r,cSess) || num(r,cUsers) })).filter(x=>x.k).sort((a,b)=>b.v-a.v); kind.push('sorgenti'); }
-    if (cDate > -1){ SDID.ga.trend = tbl.rows.map(r=>({ d:r[cDate], users:num(r,cUsers), sess:num(r,cSess) })).filter(x=>x.d).sort((a,b)=>a.d<b.d?-1:1); kind.push('andamento'); }
+    if (cSrc > -1){ P.gaSources = tbl.rows.map(r=>({ k:r[cSrc], v: num(r,cSess) || num(r,cUsers) })).filter(x=>x.k).sort((a,b)=>b.v-a.v); kind.push('sorgenti'); }
+    if (cDate > -1){ P.gaTrend = tbl.rows.map(r=>({ d:r[cDate], users:num(r,cUsers), sess:num(r,cSess) })).filter(x=>x.d); kind.push('andamento'); }
     return 'GA4' + (kind.length? ' ('+kind.join(', ')+')':'');
   }
   return null;
 }
 
+function sdiMerge(P){
+  (P.dates||[]).forEach(r => { STORE.daily[sdiKey(r.d)] = { clicks:r.clicks, impr:r.impr }; });
+  (P.gaTrend||[]).forEach(r => { STORE.gaDaily[sdiKey(r.d)] = { users:r.users, sess:r.sess }; });
+  if (P.queries && P.queries.length) STORE.queries = P.queries;
+  if (P.pages && P.pages.length) STORE.pages = P.pages;
+  if (P.gaSources && P.gaSources.length) STORE.gaSources = P.gaSources;
+  if (P.gaTot && (P.gaTot.sess||P.gaTot.users||P.gaTot.views||P.gaTot.conv)) STORE.gaTot = P.gaTot;
+  STORE.updated = Date.now(); sdiSave();
+}
+
 async function sdiHandle(files){
   const list = Array.from(files || []); if (!list.length) return;
-  const log = $('#sdiFiles');
+  const P = { dates:[], gaTrend:[], queries:null, pages:null, gaSources:null, gaTot:{} };
   for (const f of list){
     try {
       if (/\.zip$/i.test(f.name)){
         if (typeof JSZip === 'undefined'){ SDI_FILES.push({n:f.name, t:'ZIP non leggibile (libreria non caricata)'}); continue; }
         const zip = await JSZip.loadAsync(f);
         const names = Object.keys(zip.files).filter(n => /\.csv$/i.test(n) && !zip.files[n].dir);
-        for (const n of names){ const txt = await zip.files[n].async('string'); const tbl = sdiParseCSV(txt); const kind = tbl ? sdiClassify(tbl, n) : null; SDI_FILES.push({ n: f.name + ' > ' + n.split('/').pop(), t: kind || 'non riconosciuto' }); }
+        for (const n of names){ const txt = await zip.files[n].async('string'); const tbl = sdiParseCSV(txt); const kind = tbl ? sdiClassify(tbl, n, P) : null; SDI_FILES.push({ n: f.name + ' > ' + n.split('/').pop(), t: kind || 'non riconosciuto' }); }
       } else if (/\.csv$/i.test(f.name)){
-        const txt = await f.text(); const tbl = sdiParseCSV(txt); const kind = tbl ? sdiClassify(tbl, f.name) : null; SDI_FILES.push({ n:f.name, t: kind || 'non riconosciuto' });
+        const txt = await f.text(); const tbl = sdiParseCSV(txt); const kind = tbl ? sdiClassify(tbl, f.name, P) : null; SDI_FILES.push({ n:f.name, t: kind || 'non riconosciuto' });
       } else { SDI_FILES.push({ n:f.name, t:'formato non supportato (usa .zip o .csv)' }); }
     } catch(e){ SDI_FILES.push({ n:f.name, t:'errore lettura' }); }
   }
-  log.innerHTML = SDI_FILES.map(x => `<div class="sdi-f"><b>${esc(x.n)}</b><em>${esc(x.t)}</em></div>`).join('');
+  sdiMerge(P);
+  $('#sdiFiles').innerHTML = SDI_FILES.map(x => `<div class="sdi-f"><b>${esc(x.n)}</b><em>${esc(x.t)}</em></div>`).join('');
   $('#sdiClear').hidden = false;
   sdiRender();
 }
 
 function sdiKpi(span, val, sub){ return `<div class="kpi"><span>${span}</span><b>${val}</b>${sub?`<i>${sub}</i>`:''}</div>`; }
 
+function sdiArr(obj){ return Object.keys(obj).sort().map(k => Object.assign({ d:k }, obj[k])); }
 function sdiTotals(){
-  let clicks=0, impr=0;
-  if (SDID.gscDates){ SDID.gscDates.forEach(d=>{clicks+=d.clicks;impr+=d.impr;}); }
-  else if (SDID.gscQueries){ SDID.gscQueries.forEach(d=>{clicks+=d.clicks;impr+=d.impr;}); }
-  let wpos=0, wi=0; (SDID.gscQueries||SDID.gscPages||[]).forEach(r=>{ if(r.pos){ wpos+=r.pos*r.impr; wi+=r.impr; } });
-  return { clicks, impr, ctr: impr? clicks/impr : 0, pos: wi? wpos/wi : 0 };
+  const d = sdiArr(STORE.daily); let clicks=0, impr=0; d.forEach(x=>{clicks+=x.clicks;impr+=x.impr;});
+  let wpos=0, wi=0; (STORE.queries.length?STORE.queries:STORE.pages).forEach(r=>{ if(r.pos){ wpos+=r.pos*r.impr; wi+=r.impr; } });
+  return { clicks, impr, ctr: impr? clicks/impr : 0, pos: wi? wpos/wi : 0, from: d.length?d[0].d:null, to: d.length?d[d.length-1].d:null, days: d.length };
+}
+function sdiGroup(obj, g){
+  const keys = Object.keys(obj).sort(); const order = []; const map = {};
+  keys.forEach(k => { const b = sdiBucket(k, g); if (!map[b]){ map[b] = { label:b, clicks:0, impr:0, users:0, sess:0 }; order.push(b); } const v = obj[k]; map[b].clicks+=v.clicks||0; map[b].impr+=v.impr||0; map[b].users+=v.users||0; map[b].sess+=v.sess||0; });
+  return order.map(b => map[b]);
 }
 
 function sdiTable(rows, label){
@@ -1069,30 +1104,35 @@ function sdiTable(rows, label){
   rows.forEach(r => { h += `<tr><td>${esc(r.k)}</td><td>${sdiFmt(r.clicks)}</td><td>${sdiFmt(r.impr)}</td><td>${sdiPct(r.impr?r.clicks/r.impr:0)}</td><td>${sdiPos(r.pos)}</td></tr>`; });
   return h + '</tbody></table></div>';
 }
+function sdiGroupTable(rows){
+  let h = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Periodo</th><th>Clic</th><th>Impr.</th><th>CTR</th></tr></thead><tbody>';
+  rows.slice().reverse().forEach(r => { h += `<tr><td>${esc(r.label)}</td><td>${sdiFmt(r.clicks)}</td><td>${sdiFmt(r.impr)}</td><td>${sdiPct(r.impr?r.clicks/r.impr:0)}</td></tr>`; });
+  return h + '</tbody></table></div>';
+}
 
 function sdiSuggest(){
   const out = [];
-  const Q = SDID.gscQueries || [], P = SDID.gscPages || [];
+  const Q = STORE.queries || [], P = STORE.pages || [];
   const base = Q.length ? Q : P;
   let thr = 20; if (base.length){ const arr = base.map(x=>x.impr).sort((a,b)=>a-b); thr = Math.max(20, arr[Math.floor(arr.length*0.7)] || 20); }
-  if (SDID.gscDates && SDID.gscDates.length >= 6){
-    const d = SDID.gscDates, mid = Math.floor(d.length/2);
+  const d = sdiArr(STORE.daily);
+  if (d.length >= 6){ const mid = Math.floor(d.length/2);
     const a = d.slice(0,mid).reduce((s,x)=>s+x.clicks,0), b = d.slice(mid).reduce((s,x)=>s+x.clicks,0);
     if (a > 0 && b < a*0.85) out.push({ lv:'alta', t:'Clic in calo nel periodo', x:`Nella seconda met&agrave; del periodo i clic sono scesi da circa ${sdiFmt(a)} a ${sdiFmt(b)}. Controlla se &egrave; stagionale o se hai perso posizioni su qualche query.`, items:[] });
-    if (b > a*1.15) out.push({ lv:'bassa', t:'Clic in crescita', x:`Buon segno: i clic sono saliti da circa ${sdiFmt(a)} a ${sdiFmt(b)} nella seconda met&agrave;. Continua su ci&ograve; che sta funzionando.`, items:[] });
+    if (b > a*1.15) out.push({ lv:'bassa', t:'Clic in crescita', x:`Buon segno: i clic sono saliti da circa ${sdiFmt(a)} a ${sdiFmt(b)} nella seconda met&agrave;.`, items:[] });
   }
   let s1 = base.filter(r=>r.impr>=thr && r.pos && r.pos<=10 && (r.clicks/r.impr)<0.02).sort((a,b)=>b.impr-a.impr).slice(0,6);
   if (s1.length) out.push({ lv:'alta', t:'Esci bene ma non ti cliccano: migliora title e descrizione', x:'Queste voci compaiono tanto su Google (prima pagina) ma prendono pochi clic. Riscrivi title e meta description per renderli pi&ugrave; invitanti.', items:s1.map(r=>`${esc(r.k)} - ${sdiFmt(r.impr)} impr., CTR ${sdiPct(r.clicks/r.impr)}, pos ${sdiPos(r.pos)}`) });
   let s2 = base.filter(r=>r.impr>=Math.max(15,thr*0.5) && r.pos>=8 && r.pos<=20).sort((a,b)=>b.impr-a.impr).slice(0,6);
   if (s2.length) out.push({ lv:'media', t:'A un passo dalla prima pagina: spingile', x:'Sei tra la fine della prima pagina e la seconda. Con un po&rsquo; di contenuto in pi&ugrave; o qualche link interno puoi salire e prendere molti pi&ugrave; clic.', items:s2.map(r=>`${esc(r.k)} - ${sdiFmt(r.impr)} impr., pos ${sdiPos(r.pos)}`) });
   let s3 = base.filter(r=>r.impr>=15 && r.pos && r.pos<=3 && (r.clicks/r.impr)<0.05).sort((a,b)=>b.impr-a.impr).slice(0,5);
-  if (s3.length) out.push({ lv:'media', t:'Sei in cima ma il CTR &egrave; basso', x:'Posizioni alte con pochi clic: spesso &egrave; il title poco chiaro o poco attraente, oppure c&rsquo;&egrave; una scheda o un annuncio sopra di te. Rivedi title e descrizione.', items:s3.map(r=>`${esc(r.k)} - pos ${sdiPos(r.pos)}, CTR ${sdiPct(r.clicks/r.impr)}`) });
+  if (s3.length) out.push({ lv:'media', t:'Sei in cima ma il CTR &egrave; basso', x:'Posizioni alte con pochi clic: spesso &egrave; il title poco attraente, oppure c&rsquo;&egrave; una scheda o un annuncio sopra di te. Rivedi title e descrizione.', items:s3.map(r=>`${esc(r.k)} - pos ${sdiPos(r.pos)}, CTR ${sdiPct(r.clicks/r.impr)}`) });
   let s4 = P.filter(r=>r.clicks===0 && r.impr>=10).sort((a,b)=>b.impr-a.impr).slice(0,6);
-  if (s4.length) out.push({ lv:'media', t:'Pagine viste ma mai cliccate', x:'Compaiono su Google ma non ricevono nemmeno un clic. Verifica title e descrizione o se rispondono davvero a quello che cerca chi le trova.', items:s4.map(r=>`${esc(r.k)} - ${sdiFmt(r.impr)} impr.`) });
-  const g = SDID.ga.tot;
+  if (s4.length) out.push({ lv:'media', t:'Pagine viste ma mai cliccate', x:'Compaiono su Google ma non ricevono nemmeno un clic. Verifica title e descrizione o se rispondono a quello che cerca chi le trova.', items:s4.map(r=>`${esc(r.k)} - ${sdiFmt(r.impr)} impr.`) });
+  const g = STORE.gaTot;
   if (g && (g.sess||g.users)){
-    if (g.conv!=null && g.sess){ const cr = g.conv/g.sess; out.push({ lv: cr<0.01?'media':'bassa', t:'Tasso di conversione', x:`Su circa ${sdiFmt(g.sess)} sessioni hai ${sdiFmt(g.conv)} conversioni (${sdiPct(cr)}). ${cr<0.01?'&Egrave; basso: controlla che i form funzionino e che ci sia un invito chiaro all&rsquo;azione.':'In linea di massima ok, puoi provare a migliorarlo con inviti all&rsquo;azione pi&ugrave; chiari.'}`, items:[] }); }
-    if (SDID.ga.sources && SDID.ga.sources.length){ const top = SDID.ga.sources.slice(0,3); out.push({ lv:'bassa', t:'Da dove arriva il traffico', x:'Le sorgenti principali di visite. Se dipendi troppo da una sola, conviene diversificare (SEO, Google Business, social).', items:top.map(s=>`${esc(s.k)} - ${sdiFmt(s.v)}`) }); }
+    if (g.conv!=null && g.sess){ const cr = g.conv/g.sess; out.push({ lv: cr<0.01?'media':'bassa', t:'Tasso di conversione', x:`Su circa ${sdiFmt(g.sess)} sessioni hai ${sdiFmt(g.conv)} conversioni (${sdiPct(cr)}). ${cr<0.01?'&Egrave; basso: controlla i form e che ci sia un invito chiaro all&rsquo;azione.':'In linea di massima ok.'}`, items:[] }); }
+    if (STORE.gaSources && STORE.gaSources.length){ const top = STORE.gaSources.slice(0,3); out.push({ lv:'bassa', t:'Da dove arriva il traffico', x:'Le sorgenti principali di visite. Se dipendi troppo da una sola, conviene diversificare (SEO, Google Business, social).', items:top.map(s=>`${esc(s.k)} - ${sdiFmt(s.v)}`) }); }
   }
   if (!out.length) out.push({ lv:'bassa', t:'Nessun suggerimento forte', x:'Dai dati caricati non emergono problemi evidenti, oppure servono pi&ugrave; dati (carica anche query e pagine di Search Console).', items:[] });
   const rank = { alta:0, media:1, bassa:2 };
@@ -1102,40 +1142,58 @@ function sdiSuggest(){
 function sdiLineChart(canvasId, labels, datasets){
   if (typeof Chart === 'undefined') return;
   const el = document.getElementById(canvasId); if (!el) return;
-  SDI_CHARTS.push(new Chart(el, { type:'line', data:{ labels, datasets:datasets.map((d,i)=>({ label:d.label, data:d.data, borderColor:i?'#9aa7b4':'#0099FF', backgroundColor:'transparent', tension:.3, pointRadius:0, borderWidth:2, yAxisID:d.y||'y' })) },
-    options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false}, plugins:{legend:{display:datasets.length>1, position:'bottom'}}, scales:{ y:{ position:'left', beginAtZero:true, grid:{color:'rgba(0,0,0,.05)'} }, y2:{ position:'right', beginAtZero:true, grid:{display:false}, display: datasets.some(d=>d.y==='y2') }, x:{ ticks:{maxTicksLimit:8}, grid:{display:false} } } } }));
+  SDI_CHARTS.push(new Chart(el, { type:'line', data:{ labels, datasets:datasets.map((d,i)=>({ label:d.label, data:d.data, borderColor:i?'#9aa7b4':'#0099FF', backgroundColor:'transparent', tension:.3, pointRadius: labels.length>40?0:2, borderWidth:2, yAxisID:d.y||'y' })) },
+    options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false}, plugins:{legend:{display:datasets.length>1, position:'bottom'}}, scales:{ y:{ position:'left', beginAtZero:true, grid:{color:'rgba(0,0,0,.05)'} }, y2:{ position:'right', beginAtZero:true, grid:{display:false}, display: datasets.some(d=>d.y==='y2') }, x:{ ticks:{maxTicksLimit:10}, grid:{display:false} } } } }));
+}
+
+function sdiGranBar(){
+  const L = { g:'Giorni', s:'Settimane', m:'Mesi', t:'Trimestri' };
+  return '<div class="sdi-gran">' + Object.keys(L).map(k=>`<button type="button" data-g="${k}" class="sdi-gb ${k===SDI_GRAN?'on':''}">${L[k]}</button>`).join('') + '</div>';
 }
 
 function sdiRender(){
   sdiDestroyCharts();
   const out = $('#sdiOut');
-  const hasGSC = SDID.gscDates || SDID.gscQueries || SDID.gscPages;
-  const hasGA = SDID.ga.tot && (SDID.ga.tot.sess || SDID.ga.tot.users || SDID.ga.tot.views);
-  if (!hasGSC && !hasGA){ out.innerHTML = '<div class="ar-card"><p class="ar-muted">Nessun dato riconosciuto. Carica lo ZIP di Search Console (o i CSV query/pagine/date) e/o un CSV di Google Analytics 4.</p></div>'; return; }
+  const hasGSC = Object.keys(STORE.daily).length || STORE.queries.length || STORE.pages.length;
+  const hasGA = (STORE.gaTot && (STORE.gaTot.sess||STORE.gaTot.users||STORE.gaTot.views)) || Object.keys(STORE.gaDaily).length;
+  if (!hasGSC && !hasGA){ out.innerHTML = '<div class="ar-card"><p class="ar-muted">Nessun dato salvato. Carica lo ZIP di Search Console (o i CSV query/pagine/date) e/o un CSV di Google Analytics 4. I dati restano salvati su questo browser.</p></div>'; return; }
   let h = '';
   if (hasGSC){ const t = sdiTotals();
-    h += '<div class="ar-card" style="margin-top:18px"><h3>Google Search Console</h3><div class="fgrid sdi-kpis">';
+    h += '<div class="ar-card" style="margin-top:18px"><h3>Google Search Console</h3>';
+    if (t.from) h += `<p class="ar-muted" style="margin:-2px 0 10px;font-size:.84rem">Dati salvati: ${t.days} giorni, dal ${t.from} al ${t.to}. Carica nuovi export per aggiungere periodi.</p>`;
+    h += '<div class="fgrid sdi-kpis">';
     h += sdiKpi('Clic', sdiFmt(t.clicks)) + sdiKpi('Impressioni', sdiFmt(t.impr)) + sdiKpi('CTR medio', sdiPct(t.ctr)) + sdiKpi('Posizione media', sdiPos(t.pos));
     h += '</div>';
-    if (SDID.gscDates && SDID.gscDates.length){ h += '<div class="sdi-chart"><canvas id="sdiCh1"></canvas></div>'; }
+    if (Object.keys(STORE.daily).length){ h += sdiGranBar() + '<div class="sdi-chart"><canvas id="sdiCh1"></canvas></div><div id="sdiGrpTbl"></div>'; }
     h += '</div>';
   }
-  if (hasGA){ const g = SDID.ga.tot;
+  if (hasGA){ const g = STORE.gaTot;
     h += '<div class="ar-card" style="margin-top:18px"><h3>Google Analytics 4</h3><div class="fgrid sdi-kpis">';
     h += sdiKpi('Utenti', sdiFmt(g.users||0)) + sdiKpi('Sessioni', sdiFmt(g.sess||0)) + sdiKpi('Pagine viste', sdiFmt(g.views||0)) + sdiKpi('Conversioni', sdiFmt(g.conv||0));
     h += '</div>';
-    if (SDID.ga.trend && SDID.ga.trend.length){ h += '<div class="sdi-chart"><canvas id="sdiCh2"></canvas></div>'; }
+    if (Object.keys(STORE.gaDaily).length){ h += '<div class="sdi-chart"><canvas id="sdiCh2"></canvas></div>'; }
     h += '</div>';
   }
   const sug = sdiSuggest();
   h += '<div class="ar-card" style="margin-top:18px"><h3>Dove conviene migliorare</h3><div class="sdi-sugs">';
   sug.forEach(s => { h += `<div class="sdi-sug ${s.lv}"><div class="sdi-sug-h"><span class="sdi-lv">${s.lv==='alta'?'Priorit&agrave; alta':s.lv==='media'?'Da fare':'Nota'}</span><b>${s.t}</b></div><p>${s.x}</p>${s.items&&s.items.length?('<ul>'+s.items.map(i=>`<li>${i}</li>`).join('')+'</ul>'):''}</div>`; });
   h += '</div></div>';
-  if (SDID.gscQueries && SDID.gscQueries.length){ const top = SDID.gscQueries.slice().sort((a,b)=>b.clicks-a.clicks).slice(0,15); h += '<div class="ar-card" style="margin-top:18px"><h3>Query principali</h3>'+sdiTable(top,'Query')+'</div>'; }
-  if (SDID.gscPages && SDID.gscPages.length){ const top = SDID.gscPages.slice().sort((a,b)=>b.clicks-a.clicks).slice(0,15); h += '<div class="ar-card" style="margin-top:18px"><h3>Pagine principali</h3>'+sdiTable(top,'Pagina')+'</div>'; }
+  if (STORE.queries && STORE.queries.length){ const top = STORE.queries.slice().sort((a,b)=>b.clicks-a.clicks).slice(0,15); h += '<div class="ar-card" style="margin-top:18px"><h3>Query principali</h3>'+sdiTable(top,'Query')+'</div>'; }
+  if (STORE.pages && STORE.pages.length){ const top = STORE.pages.slice().sort((a,b)=>b.clicks-a.clicks).slice(0,15); h += '<div class="ar-card" style="margin-top:18px"><h3>Pagine principali</h3>'+sdiTable(top,'Pagina')+'</div>'; }
   out.innerHTML = h;
-  if (SDID.gscDates && SDID.gscDates.length){ const d = SDID.gscDates; sdiLineChart('sdiCh1', d.map(x=>x.d), [{label:'Clic', data:d.map(x=>x.clicks), y:'y'},{label:'Impressioni', data:d.map(x=>x.impr), y:'y2'}]); }
-  if (SDID.ga.trend && SDID.ga.trend.length){ const d = SDID.ga.trend; sdiLineChart('sdiCh2', d.map(x=>x.d), [{label:'Sessioni', data:d.map(x=>x.sess||x.users), y:'y'}]); }
+  // granularita' click
+  out.querySelectorAll('.sdi-gb').forEach(b => b.onclick = () => { SDI_GRAN = b.dataset.g; sdiRenderTrend(); });
+  sdiRenderTrend();
+  if (Object.keys(STORE.gaDaily).length){ const d = sdiGroup(STORE.gaDaily, SDI_GRAN); sdiLineChart('sdiCh2', d.map(x=>x.label), [{label:'Sessioni', data:d.map(x=>x.sess||x.users), y:'y'}]); }
+}
+
+function sdiRenderTrend(){
+  if (!Object.keys(STORE.daily).length) return;
+  document.querySelectorAll('.sdi-gb').forEach(b => b.classList.toggle('on', b.dataset.g === SDI_GRAN));
+  const g = sdiGroup(STORE.daily, SDI_GRAN);
+  SDI_CHARTS = SDI_CHARTS.filter(c => { if (c.canvas && c.canvas.id === 'sdiCh1'){ try{c.destroy();}catch(e){} return false; } return true; });
+  sdiLineChart('sdiCh1', g.map(x=>x.label), [{label:'Clic', data:g.map(x=>x.clicks), y:'y'},{label:'Impressioni', data:g.map(x=>x.impr), y:'y2'}]);
+  const tb = document.getElementById('sdiGrpTbl'); if (tb) tb.innerHTML = sdiGroupTable(g);
 }
 </script>
 <script src="assets/js/dgtl.js?v=202611191520"></script>
