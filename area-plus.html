@@ -406,7 +406,7 @@ html.dv-on,html.dv-on body{overflow:hidden}
 <div class="prev-bar" id="prBar" hidden><span><b>Anteprima</b> della proposta: il potenziale cliente la vede così dopo che premi Pubblica nel gestionale.</span><button class="btn-sm" type="button" onclick="window.close()">Chiudi anteprima</button></div>
 <section class="ar-sec" id="prop" hidden>
   <div class="wrap">
-    <div class="ar-bar"><div><span class="pr-tag">Proposta riservata</span><h2>Ciao <em id="prNome"></em>, ecco il sito pensato per te</h2><p class="ar-muted" id="prSub"></p></div><button class="btn-sm" id="prOut" type="button">Esci</button></div>
+    <div class="ar-bar"><div><span class="pr-tag">Proposta riservata</span><h2>Ciao <em id="prNome"></em>, <span id="prTit">ecco il sito pensato per te</span></h2><p class="ar-muted" id="prSub"></p></div><button class="btn-sm" id="prOut" type="button">Esci</button></div>
     <div class="pr-msg" id="prMsg" hidden></div>
     <div class="pr-demo" id="prDemo"></div>
     <div class="pr-grid">
@@ -1119,12 +1119,16 @@ function showProp(c, scroll, preview){
   $('#prSub').textContent = 'Proposta per ' + c.nome + (P.valida ? ' · valida fino al ' + dIt2(P.valida) : '');
   $('#prMsg').hidden = !P.messaggio; $('#prMsg').innerHTML = P.messaggio ? `<p>${esc(P.messaggio).replace(/\n/g, '<br>')}</p><span>Luca, studio dgtl</span>` : '';
   const D = c.demo || [];
-  $('#prDemo').innerHTML = D.length ? D.map(d => `<article class="pr-d"><div class="pr-shot" ${d.img ? `style="background-image:url('${esc(d.img)}')"` : ''}>${d.img ? '' : `<span>${esc((d.nome || '?').charAt(0))}</span>`}<em>La tua demo</em></div><div class="pr-db"><h3>${esc(d.nome)}</h3><p class="ar-muted">Aprila da computer e da telefono e provala come se fosse già online.</p>${d.url ? `<a class="btn-main" href="${esc(d.url)}" target="_blank" rel="noopener">Apri la tua demo</a>` : '<span class="btn-sm dis">In preparazione</span>'}</div></article>`).join('') : '<div class="empty-box">La tua demo è in preparazione: ti avvisiamo appena è pronta.</div>';
-  $('#prPack').textContent = PACKN[P.pacchetto] || P.pacchetto || 'Sito su misura';
-  $('#prPrezzo').textContent = P.prezzo || ''; $('#prCanone').textContent = P.canone || '';
+  // se il nome della demo inizia con "Presentazione" la pagina parla di presentazione, non di demo del sito
+  const isPres = d => /^presentazione/i.test(d.nome || ''), PRES = D.some(isPres);
+  $('#prTit').textContent = PRES ? 'ecco la presentazione preparata per te' : 'ecco il sito pensato per te';
+  $('#prYes').textContent = PRES ? 'Sono interessato' : 'Voglio procedere';
+  $('#prDemo').innerHTML = D.length ? D.map(d => `<article class="pr-d"><div class="pr-shot" ${d.img ? `style="background-image:url('${esc(d.img)}')"` : ''}>${d.img ? '' : `<span>${esc((d.nome || '?').charAt(0))}</span>`}<em>${isPres(d) ? 'La presentazione' : 'La tua demo'}</em></div><div class="pr-db"><h3>${esc(d.nome)}</h3><p class="ar-muted">${isPres(d) ? 'Aprila da computer o da telefono: trovi cosa possiamo fare per te, con i prezzi e i nostri lavori.' : 'Aprila da computer e da telefono e provala come se fosse già online.'}</p>${d.url ? `<a class="btn-main" href="${esc(d.url)}" target="_blank" rel="noopener">${isPres(d) ? 'Apri la presentazione' : 'Apri la tua demo'}</a>` : '<span class="btn-sm dis">In preparazione</span>'}</div></article>`).join('') : '<div class="empty-box">La tua demo è in preparazione: ti avvisiamo appena è pronta.</div>';
+  $('#prPack').textContent = PRES ? 'La proposta in breve' : (PACKN[P.pacchetto] || P.pacchetto || 'Sito su misura');
+  $('#prPrezzo').textContent = P.prezzo || ''; $('#prCanone').textContent = P.canone || ''; $('#prPrezzo').parentNode.hidden = !P.prezzo && !P.canone;
   $('#prInc').innerHTML = (P.include || []).map(x => `<li>${esc(x)}</li>`).join('');
-  const meta = []; if (P.tempi) meta.push(['Tempi', P.tempi]); meta.push(['Pagamento', '50% all\'avvio, 50% alla consegna']); if (P.valida) meta.push(['Proposta valida fino al', dIt2(P.valida)]);
-  $('#prMeta').innerHTML = meta.map(([a, b]) => `<div><span>${a}</span><b>${esc(b)}</b></div>`).join('');
+  const meta = []; if (P.tempi) meta.push(['Tempi', P.tempi]); if (!PRES) meta.push(['Pagamento', '50% all\'avvio, 50% alla consegna']); if (P.valida) meta.push(['Proposta valida fino al', dIt2(P.valida)]);
+  $('#prMeta').innerHTML = meta.map(([a, b]) => `<div><span>${a}</span><b>${esc(b)}</b></div>`).join(''); $('#prMeta').hidden = !meta.length;
   $('#prAudit').hidden = !(P.audit || []).length; $('#prAud').innerHTML = (P.audit || []).map(x => `<li>${esc(x)}</li>`).join('');
   $('#prCasi').hidden = !(P.casi || []).length; $('#prCasiL').innerHTML = (P.casi || []).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.nome)}</b><span>${esc(String(x.url).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</span></a>`).join('');
   $('#prWa').href = 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent('Ciao, sono ' + c.nome + ': ho visto la demo e la proposta.');
@@ -1140,9 +1144,9 @@ async function propReq(testo, msgEl){
   return true;
 }
 $('#prYes').onclick = async () => {
-  const b = $('#prYes'); b.disabled = true; b.textContent = 'Invio...';
-  try { await propReq('VOGLIO PROCEDERE con la proposta (' + $('#prPack').textContent + ' ' + $('#prPrezzo').textContent + ').', $('#prMsgOk')); $('#prMsgOk').className = 'form-msg ok'; if (!$('#prop').classList.contains('pv')) $('#prMsgOk').textContent = 'Perfetto! Ti contattiamo entro oggi per partire. Grazie per la fiducia.'; b.textContent = 'Richiesta inviata'; }
-  catch(e){ b.disabled = false; b.textContent = 'Voglio procedere'; $('#prMsgOk').className = 'form-msg err'; $('#prMsgOk').textContent = 'Invio non riuscito: scrivici su WhatsApp.'; }
+  const b = $('#prYes'); b.dataset.t = b.textContent; b.disabled = true; b.textContent = 'Invio...';
+  try { const pres = b.dataset.t === 'Sono interessato'; await propReq(pres ? 'SONO INTERESSATO: ho visto la presentazione, contattatemi.' : 'VOGLIO PROCEDERE con la proposta (' + $('#prPack').textContent + ' ' + $('#prPrezzo').textContent + ').', $('#prMsgOk')); $('#prMsgOk').className = 'form-msg ok'; if (!$('#prop').classList.contains('pv')) $('#prMsgOk').textContent = pres ? 'Grazie! Ti contattiamo noi a breve.' : 'Perfetto! Ti contattiamo entro oggi per partire. Grazie per la fiducia.'; b.textContent = 'Richiesta inviata'; }
+  catch(e){ b.disabled = false; b.textContent = b.dataset.t; $('#prMsgOk').className = 'form-msg err'; $('#prMsgOk').textContent = 'Invio non riuscito: scrivici su WhatsApp.'; }
 };
 $('#prSend').onclick = async () => {
   const t = $('#prQ').value.trim(); if (t.length < 5) { $('#prQMsg').className = 'form-msg err'; $('#prQMsg').textContent = 'Scrivi qualche parola in più.'; return; }

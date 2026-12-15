@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzeria Lazar: sito, social e campagne - studio dgtl</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/png" href="assets/img/favicon-96.png">
+<style>
+@font-face{font-family:"Familjen";src:url(assets/fonts/familjen-grotesk-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Familjen";src:url(assets/fonts/familjen-grotesk-500.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{--bg:#24262B;--bg2:#1C1E22;--panel:#2E3137;--ink:#F2F3F5;--ink2:#C9CDD3;--mut:#A6ACB3;--line:rgba(255,255,255,.14);--blu:#0099FF;--link:#5CBDFF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 "Familjen",system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3,h4{font-weight:500;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--blu);outline-offset:3px;border-radius:4px}
+.w{width:min(1160px,100% - 48px);margin-inline:auto}
+
+.top{position:sticky;top:0;z-index:20;background:#141416;border-bottom:2px solid var(--blu)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+.top img{width:126px}
+.top nav{display:flex;gap:26px;font-size:.95rem}
+.top nav a{text-decoration:none;color:var(--ink2);padding:8px 0;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav a.on{color:#fff;border-color:var(--blu)}
+
+.hero{padding:clamp(56px,9vw,112px) 0 clamp(48px,7vw,88px);background:radial-gradient(50% 70% at 76% 32%,rgba(0,153,255,.22),transparent 70%)}
+.hero h1{font-size:clamp(2.5rem,6.6vw,5rem);max-width:13ch;line-height:1.2}
+.hero h1 mark{display:inline-block;line-height:1.12;margin-top:.06em;background:#fff;color:#141416;padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:64px;align-items:center}
+.hlogo{width:100%}
+.hero .lead{max-width:52ch;margin-top:24px;color:var(--ink2);font-size:1.15rem}
+.idx{list-style:none;margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+.idx a{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
+.idx a:hover{background:rgba(0,153,255,.09)}
+.idx i{font-style:normal;color:var(--link);font-size:1.5rem;font-weight:500}
+.idx b{font-weight:500;font-size:clamp(1.25rem,2.4vw,1.7rem);letter-spacing:-.01em;line-height:1.2}
+.idx span{color:var(--ink2);white-space:nowrap}
+
+.sec{padding:clamp(64px,9vw,120px) 0;scroll-margin-top:64px}
+.sh{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);gap:40px 64px;align-items:end}
+.sh h2{font-size:clamp(2rem,4.6vw,3.5rem)}
+.sh h2 i{font-style:normal;color:var(--link);margin-right:.25em}
+.sh p{color:var(--ink2);margin-top:20px;max-width:54ch}
+.price{border-left:3px solid var(--blu);padding-left:24px}
+.price b{display:block;font-weight:500;font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.02em;line-height:1.15}
+.price p{margin-top:8px;font-size:1rem}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px;margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.two h3{font-size:1.25rem;margin-bottom:12px}
+.ck{list-style:none}
+.ck li{padding:9px 0 9px 28px;position:relative;color:var(--ink2)}
+.ck li::before{content:"";position:absolute;left:2px;top:17px;width:12px;height:7px;border-left:2px solid var(--blu);border-bottom:2px solid var(--blu);transform:rotate(-45deg)}
+
+.case{margin-top:clamp(64px,8vw,104px)}
+.case-h{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);gap:24px 64px;align-items:end;margin-bottom:32px}
+.case-h h3{font-size:clamp(1.6rem,3.2vw,2.4rem)}
+.case-h p{color:var(--ink2);margin-top:12px;max-width:56ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:8px;background:var(--blu);color:#06121d;font-weight:500;text-decoration:none;transition:background .2s}
+.btn:hover{background:#33adff}
+.btn.lt{background:#fff;color:#141416}.btn.lt:hover{background:#dfe6ee}
+.btn.ol{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.ol:hover{background:rgba(255,255,255,.08)}
+.case-h .go{justify-self:end}
+.stage{position:relative;padding-right:clamp(0px,17vw,210px);padding-bottom:40px}
+.brow{border-radius:12px;overflow:hidden;background:#141416;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.brow>span{display:block;padding:9px 16px;font-size:.85rem;color:var(--mut)}
+.brow img{width:100%}
+.ph{border-radius:30px;overflow:hidden;border:7px solid #0c0c0e;background:#0c0c0e;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.ph img{width:100%;border-radius:22px}
+.stage .ph{position:absolute;right:0;bottom:0;width:clamp(150px,21vw,250px)}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;margin-top:40px}
+.notes h4{font-size:1.15rem;margin-bottom:8px}
+.notes p{color:var(--ink2);font-size:1.02rem}
+
+.app{margin-top:clamp(56px,7vw,88px);background:var(--panel);border-radius:20px;padding:clamp(28px,4.5vw,56px)}
+.app-h{max-width:62ch}
+.app-h h3{font-size:clamp(1.6rem,3.2vw,2.4rem)}
+.app-h p{color:var(--ink2);margin-top:14px}
+.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px}
+.phones img{clip-path:inset(0 round 16%/7.7%);filter:drop-shadow(0 16px 26px rgba(0,0,0,.35))}
+.phones figcaption{margin-top:20px;font-size:1rem;line-height:1.45;color:var(--ink2)}
+.phones figcaption b{display:block;font-weight:500;font-size:1.12rem;color:var(--ink);margin-bottom:4px}
+.app .fine{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink2);font-size:1rem}
+
+.light{--ink:#141416;--ink2:#3a3d44;--mut:#5c6167;--line:rgba(20,20,22,.16);--link:#0070BD;background:#F2F3F5;color:var(--ink)}
+.prog{width:100%;border-collapse:collapse;margin-top:56px;table-layout:fixed}
+.prog th,.prog td{text-align:left;vertical-align:top;padding:18px 20px 18px 0;border-bottom:1px solid var(--line);font-weight:400}
+.prog thead th{font-weight:500;font-size:clamp(1.25rem,2.2vw,1.6rem);letter-spacing:-.015em;line-height:1.15;border-bottom:3px solid var(--blu);vertical-align:bottom}
+.prog tbody th{color:var(--mut);width:19%}
+.prog thead th:first-child{width:19%}
+.prog tr.pz td{font-weight:500;font-size:1.15rem}
+.prog tr.pz td,.prog tr.pz th{border-bottom:0}
+
+.camp{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:1px solid var(--line)}
+.camp>div{padding:28px 32px 0 0}
+.camp>div+div{border-left:1px solid var(--line);padding-left:32px}
+.camp h3{font-size:1.5rem;margin-bottom:12px}
+.camp p{color:var(--ink2)}
+.camp p+p{margin-top:12px}
+.org{margin-top:48px;padding:24px 28px;background:var(--panel);border-radius:14px;color:var(--ink2);max-width:74ch}
+.org b{color:var(--ink);font-weight:500}
+
+.end{background:radial-gradient(60% 90% at 25% 80%,rgba(0,153,255,.24),transparent 70%),var(--bg2);padding:clamp(64px,9vw,120px) 0 40px}
+.end h2{font-size:clamp(2rem,4.8vw,3.6rem);max-width:17ch}
+.end .lead{color:var(--ink2);margin-top:20px;max-width:56ch;font-size:1.1rem}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.legal{margin-top:clamp(56px,8vw,96px);padding-top:24px;border-top:1px solid var(--line);color:var(--mut);font-size:.92rem;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+
+@media(max-width:900px){
+ .sh,.case-h,.two,.hero-g{grid-template-columns:1fr}
+ .hlogo{display:none}
+ .case-h .go{justify-self:start}
+ .notes{grid-template-columns:1fr;gap:22px}
+ .phones{grid-template-columns:repeat(4,min(62vw,240px));overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(clamp(28px,4.5vw,56px) * -1);padding-inline:clamp(28px,4.5vw,56px);padding-bottom:16px}
+ .phones figure{scroll-snap-align:center}
+ .camp{grid-template-columns:1fr;border-top:0}
+ .camp>div,.camp>div+div{padding:24px 0;border-left:0;border-top:1px solid var(--line)}
+ .org{margin-top:24px}
+ /* i tre programmi uno sotto l'altro */
+ .prog,.prog tbody{display:block}
+ .prog thead{display:none}
+ .prog tbody tr{display:contents}
+ .prog tbody{display:grid;grid-template-columns:1fr}
+ .prog tbody th{display:none}
+ .prog td{display:block;padding:12px 0;width:auto}
+ .prog td::before{content:attr(data-l);display:block;color:var(--mut);font-size:.92rem;font-weight:400}
+ .prog td:nth-of-type(1){order:1}.prog td:nth-of-type(2){order:2}.prog td:nth-of-type(3){order:3}
+ .prog td.t{display:block;border-bottom:3px solid var(--blu);font-weight:500;font-size:1.5rem;letter-spacing:-.015em;line-height:1.15;padding-top:36px}
+ .prog td.t::before{display:none}
+}
+@media(min-width:901px){.prog tr.tt{display:none}}
+@media(max-width:620px){
+ body{font-size:17px}
+ .w{width:calc(100% - 40px)}
+ .top .w{height:auto;padding:12px 0 0;flex-direction:column;align-items:flex-start;gap:4px}
+ .top img{width:104px}
+ .top nav{width:100%;justify-content:space-between;gap:12px}
+ .sec{scroll-margin-top:84px}
+ .idx a{grid-template-columns:32px 1fr}
+ .idx span{grid-column:2;white-space:normal;margin-top:-10px}
+ .stage{padding-right:0;padding-bottom:0}
+ .stage .ph{position:relative;width:62%;margin:-28px 0 0 auto}
+ .cta .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.top{position:static}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="w">
+  <img src="assets/img/studio-dgtl_chiaro.svg" alt="studio dgtl" width="126" height="32">
+  <nav aria-label="Settori"><a href="#sito">Sito e menu</a><a href="#social">Social</a><a href="#campagne">Campagne</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="w">
+  <div class="hero-g"><div>
+  <h1>La proposta per <mark>Pizzeria Lazar</mark></h1>
+  <p class="lead">Come farti trovare da chi ha voglia di pizza, dal menu online alla pubblicità in zona. Qui trovi come possiamo aiutarti, quanto costa e cosa abbiamo già fatto per altre due pizzerie.</p>
+  </div><img class="hlogo" src="assets/img/studio-dgtl_chiaro.svg" alt="" width="480" height="122"></div>
+  <!-- PREZZI: riepilogo. Se cambiano, aggiornare anche nelle tre sezioni sotto -->
+  <ol class="idx">
+    <li><a href="#sito"><i>1</i><b>Sito vetrina con menu digitale</b><span>da 900 a 1.800 €</span></a></li>
+    <li><a href="#social"><i>2</i><b>Social media manager</b><span>da 130 € al mese, solo start da 80 €</span></a></li>
+    <li><a href="#campagne"><i>3</i><b>Campagne marketing</b><span>da 400 a 1.800 €</span></a></li>
+  </ol>
+</div></section>
+
+<!-- 1. SITO -->
+<section class="sec" id="sito"><div class="w">
+  <div class="sh">
+    <div><h2><i>1</i>Sito vetrina con menu digitale</h2>
+      <p>Un sito solo tuo, fatto prima di tutto per chi ti cerca dal telefono: vede le pizze, i prezzi, gli orari e come raggiungerti o chiamarti.</p></div>
+    <div class="price"><b>da 900 a 1.800 €</b><p>In base alle richieste. Il mantenimento del sito è a parte.</p></div>
+  </div>
+  <div class="two">
+    <div><h3>Cosa c'è sempre</h3><ul class="ck"><li>Pagine vetrina: chi siete, orari, dove siete, contatti</li><li>Menu digitale con pizze, ingredienti e prezzi</li><li>Pulsanti per chiamare e per le indicazioni stradali</li></ul></div>
+    <div><h3>Cosa può far salire il prezzo</h3><ul class="ck"><li>Grafica disegnata da zero sul tuo locale</li><li>Ricerca e filtri nel menu, menu da tavolo con QR, seconda lingua</li><li>Prenotazioni online e pagine in più</li></ul></div>
+  </div>
+
+  <article class="case">
+    <div class="case-h"><div><h3>Pizzeria da Lello, Costabissara</h3><p>Il sito è online. Si apre direttamente sulle pizze: si scorrono, si toccano e si vedono ingredienti e prezzo.</p></div>
+      <a class="btn go" href="https://www.pizzeriadalello.it" target="_blank" rel="noopener">Apri il sito di Lello</a></div>
+    <div class="stage">
+      <div class="brow"><span>pizzeriadalello.it</span><img src="assets/img/lello-home.webp" width="1600" height="1000" alt="Home del sito di Pizzeria da Lello: le pizze scorrono al centro della pagina, con nome e prezzo"></div>
+      <div class="ph"><img src="assets/img/lello-tavolo.webp" width="560" height="1149" alt="Menu al tavolo di Pizzeria da Lello sul telefono, con ricerca, categorie e scelta italiano o inglese" loading="lazy"></div>
+    </div>
+    <div class="notes">
+      <div><h4>71 voci, trovate in un attimo</h4><p>Categorie e ricerca per nome o per ingrediente.</p></div>
+      <div><h4>Menu al tavolo</h4><p>Il cliente inquadra il QR e legge il menu in italiano o in inglese.</p></div>
+      <div><h4>Prezzi sempre uguali</h4><p>Sito e menu al tavolo leggono la stessa lista: si cambia una volta sola.</p></div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="case-h"><div><h3>Pizzeria 230 grammi, Vicenza</h3><p>Pizzeria da asporto, progetto in corso. Quella che vedi è la demo del sito: foto, menu e prezzi sono di esempio.</p></div>
+      <a class="btn go" href="https://studiodigitalitalia.it/pizzeria-230-grammi-demo/demo%20novembre%202/?v=3" target="_blank" rel="noopener">Apri la demo del sito</a></div>
+    <div class="brow"><span>Demo del sito, stile Street</span><img src="assets/img/230-sito.webp" width="1600" height="1000" alt="Demo del sito di Pizzeria 230 grammi, con grande foto di pizza su ardesia e le promozioni" loading="lazy"></div>
+
+    <div class="app">
+      <div class="app-h"><h3>E la sua app per ordinare</h3><p>Per 230 grammi abbiamo creato anche un'app per asporto e consegna, con il marchio della pizzeria. Si apre dal sito e si aggiunge alla schermata del telefono, senza passare dagli store.</p></div>
+      <div class="phones" tabindex="0" role="group" aria-label="Schermate dell'app">
+        <figure><img src="assets/img/app-menu.webp" width="560" height="1170" alt="Schermata menu dell'app" loading="lazy"><figcaption><b>Il menu</b>Foto, prezzi e allergeni. Se una pizza finisce, risulta esaurita.</figcaption></figure>
+        <figure><img src="assets/img/app-ordine.webp" width="560" height="1170" alt="Schermata ordine dell'app" loading="lazy"><figcaption><b>L'ordine</b>Ritiro o consegna, con gli orari pieni già bloccati.</figcaption></figure>
+        <figure><img src="assets/img/app-consegna.webp" width="560" height="1170" alt="Schermata stato della consegna" loading="lazy"><figcaption><b>La consegna</b>Il cliente vede a che punto è la sua pizza.</figcaption></figure>
+        <figure><img src="assets/img/app-carta.webp" width="560" height="1170" alt="Schermata carta fedeltà" loading="lazy"><figcaption><b>La carta fedeltà</b>Un timbro a ordine e la pizza in regalo al decimo.</figcaption></figure>
+      </div>
+      <p class="fine">In pizzeria abbiamo già provato la stampa automatica: l'ordine parte dall'app e la comanda esce in cucina. Le schermate sono illustrative. L'app non è compresa nel prezzo del sito: se ti interessa, la valutiamo a parte.</p>
+    </div>
+  </article>
+</div></section>
+
+<!-- 2. SOCIAL -->
+<section class="sec light" id="social"><div class="w">
+  <div class="sh">
+    <div><h2><i>2</i>Social media manager</h2><p>Tre programmi, a seconda di quanto vuoi che ce ne occupiamo noi e di quanto vuoi fare tu.</p></div>
+    <!-- PREZZI SOCIAL: qui, nel riepilogo in alto e nella riga "Prezzo" della tabella -->
+    <div class="price"><b>da 130 € al mese</b><p>Se vuoi solo partire, da 80 a 200 € una tantum.</p></div>
+  </div>
+  <table class="prog">
+    <thead><tr><td></td><th scope="col">Seguito di persona</th><th scope="col">Seguito a distanza</th><th scope="col">Solo start</th></tr></thead>
+    <tbody>
+      <tr class="tt" aria-hidden="true"><th></th><td class="t">Seguito di persona</td><td class="t">Seguito a distanza</td><td class="t">Solo start</td></tr>
+      <tr><th scope="row">In breve</th><td data-l="In breve">Facciamo tutto noi, anche in pizzeria.</td><td data-l="In breve">Seguiamo i profili a distanza.</td><td data-l="In breve">Ti mettiamo in partenza, poi continui tu.</td></tr>
+      <tr><th scope="row">Foto e video</th><td data-l="Foto e video">Veniamo noi nel locale a farli.</td><td data-l="Foto e video">Li fai tu con il telefono e ce li mandi.</td><td data-l="Foto e video">Li fai tu, con le nostre indicazioni.</td></tr>
+      <tr><th scope="row">Testi e grafica</th><td data-l="Testi e grafica">Li prepariamo noi.</td><td data-l="Testi e grafica">Li prepariamo noi.</td><td data-l="Testi e grafica">Ti lasciamo stile e modelli da riusare.</td></tr>
+      <tr><th scope="row">Pubblicazione</th><td data-l="Pubblicazione">Ce ne occupiamo noi.</td><td data-l="Pubblicazione">Ce ne occupiamo noi.</td><td data-l="Pubblicazione">Pubblichi tu.</td></tr>
+      <tr class="pz"><th scope="row">Prezzo</th><td data-l="Prezzo">da 300 € al mese</td><td data-l="Prezzo">da 130 a 300 € al mese</td><td data-l="Prezzo">da 80 a 200 €, una tantum</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<!-- 3. CAMPAGNE -->
+<section class="sec" id="campagne"><div class="w">
+  <div class="sh">
+    <div><h2><i>3</i>Campagne marketing</h2><p>Pubblicità per farti conoscere in zona e portare persone in pizzeria. Puoi sceglierne una sola o combinarle.</p></div>
+    <div class="price"><b>da 400 a 1.800 €</b><p>In base ai canali e alla campagna. Budget pubblicitario escluso.</p></div>
+  </div>
+  <div class="camp">
+    <div><h3>Google Ads</h3><p>Ti fa comparire quando qualcuno sta già cercando una pizzeria nella tua zona.</p></div>
+    <div><h3>Meta Ads</h3><p>Annunci su Instagram e Facebook, mostrati a chi vive o si trova vicino al locale.</p></div>
+    <div><h3>Pubblicità fisica</h3><p>Volantini, locandine e materiale stampato, con un QR che porta al menu o al sito.</p></div>
+  </div>
+  <p class="org"><b>Cosa vuol dire "budget pubblicitario escluso":</b> il prezzo copre il nostro lavoro sulle campagne. Quello che si paga a Google e Meta per gli annunci, cioè il costo per ogni clic (CPC) o per ogni contatto ricevuto (CPL), è a parte e lo decidiamo insieme prima di partire.</p>
+</div></section>
+
+<section class="end"><div class="w">
+  <h2>Dicci da quale vuoi partire</h2>
+  <p class="lead">Puoi prenderne uno solo, due o tutti e tre. Ci sentiamo, capiamo cosa serve davvero alla pizzeria e ti mandiamo un preventivo preciso.</p>
+  <div class="cta"><a class="btn" href="https://wa.me/393515854466?text=Ciao%2C%20sono%20di%20Pizzeria%20Lazar%3A%20ho%20visto%20la%20presentazione." target="_blank" rel="noopener">Scrivici su WhatsApp</a><a class="btn ol" href="https://studiodigitalitalia.it/area-plus.html">Torna alla tua area</a></div>
+  <div class="legal"><span>studio dgtl, Vicenza. 351 585 4466</span><span>Prezzi finali, operazione non soggetta a IVA (regime forfettario). Presentazione indicativa: fa fede il preventivo.</span></div>
+</div></section>
+</main>
+
+<script>
+// evidenzia nel menu il settore che si sta guardando
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  var L={};document.querySelectorAll('.top nav a').forEach(function(a){L[a.hash.slice(1)]=a});
+  var o=new IntersectionObserver(function(e){e.forEach(function(x){L[x.target.id].classList.toggle('on',x.isIntersecting)})},{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(L).forEach(function(k){o.observe(document.getElementById(k))});
+})();
+</script>
+</body>
+</html>
