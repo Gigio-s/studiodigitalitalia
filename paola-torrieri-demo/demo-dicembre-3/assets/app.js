@@ -2,7 +2,7 @@
    Dati dimostrativi salvati solo in questo browser (localStorage).
    In produzione: Supabase (account e accessi), Stripe (pagamenti), piattaforma video protetta, servizio newsletter. */
 (function () {
-  var KEY = "pt3-db", SKEY = "pt3-sess", AKEY = "pt3-admin", VER = 1;
+  var KEY = "pt3-db", SKEY = "pt3-sess", AKEY = "pt3-admin", VER = 2;
   var memo = {};
   function get(k, ses) { try { return (ses ? sessionStorage : localStorage).getItem(k); } catch (e) { return memo[k] || null; } }
   function put(k, v, ses) { try { if (v === null) (ses ? sessionStorage : localStorage).removeItem(k); else (ses ? sessionStorage : localStorage).setItem(k, v); } catch (e) { memo[k] = v; } }
@@ -39,6 +39,14 @@
         desc: "12 minuti per chiudere l'anno con gentilezza. Riservata a chi ha l'area clienti.", lessons: [] },
       { id: "m-resp", type: "meditazione", title: "Ritorno al respiro", short: "Ritorno al respiro", price: 12, cover: "oli-mani.jpg", status: "pubblicato", gift: [],
         desc: "Meditazione guidata di 18 minuti, da ascoltare la sera.", lessons: [] },
+      { id: "m-inc", type: "meditazione", title: "Meditazione sull'olio: Incenso", short: "Meditazione Incenso", price: 12, cover: "oli-respiro.jpg", status: "pubblicato", gift: [],
+        desc: "Meditazione guidata in audio e video, la stessa della lezione sull'olio nel corso.", lessons: [] },
+      { id: "m-lav", type: "meditazione", title: "Meditazione sull'olio: Lavanda", short: "Meditazione Lavanda", price: 12, cover: "oli-mani.jpg", status: "pubblicato", gift: [],
+        desc: "Meditazione guidata in audio e video, la stessa della lezione sull'olio nel corso.", lessons: [] },
+      { id: "m-cop", type: "meditazione", title: "Meditazione sull'olio: Copaiba", short: "Meditazione Copaiba", price: 12, cover: "oli-goccia.jpg", status: "pubblicato", gift: [],
+        desc: "Meditazione guidata in audio e video, la stessa della lezione sull'olio nel corso.", lessons: [] },
+      { id: "m-pat", type: "meditazione", title: "Meditazione sull'olio: Patchouli", short: "Meditazione Patchouli", price: 12, cover: "natura.jpg", status: "pubblicato", gift: [],
+        desc: "Meditazione guidata in audio e video, la stessa della lezione sull'olio nel corso.", lessons: [] },
       { id: "g-oli", type: "guida", title: "Oli essenziali ed emozioni", short: "Mini-guida oli ed emozioni", price: 9, cover: "oli-goccia.jpg", status: "pubblicato", gift: [],
         desc: "Mini-guida di 32 pagine con un piccolo rituale per ogni olio.", lessons: [] },
       { id: "l-libro", type: "libro", title: "Il libro di Paola", short: "Il libro di Paola", price: 14, cover: "paola-libro.jpg", status: "pubblicato", gift: [],
@@ -713,6 +721,17 @@
 
   /* sfondi della Home: 5 versioni dello studio generate con Higgsfield (demo: immagini caricate dal loro archivio) */
   var BGS = ["https://d8j0ntlcm91z4.cloudfront.net/user_3Fp93g3AABsPKODQxzIxBVAjWHa/hf_20261220_204801_4c6b3cc6-ba5f-4a27-931f-272f30630ed1.f0a202156185da02b2c9371fa5ae735e630ad5f375a84d5a3724d3b110acbd92.png","https://d8j0ntlcm91z4.cloudfront.net/user_3Fp93g3AABsPKODQxzIxBVAjWHa/hf_20261220_204726_25621c8f-cf0c-4c94-8800-cc7357764a58.55bdd00daf83f74652451b5725a1404a4a9c1422bc84fd90cfb7b7c6216a5f1b.png","https://d8j0ntlcm91z4.cloudfront.net/user_3Fp93g3AABsPKODQxzIxBVAjWHa/hf_20261220_204727_0dcfd91d-1d47-4fc8-950b-1eefdbe6de27.b6ef08c58a478f5e401a5cc0215377273209d0b0e626578766e1513c69648bc0.png","https://d8j0ntlcm91z4.cloudfront.net/user_3Fp93g3AABsPKODQxzIxBVAjWHa/hf_20261220_204727_f97298fd-98b7-4869-aac6-72adae95dc76.fe735af7ce53c9335d147c018e3a8e11661e2bde0b7198c091a0ed41eb2d9a6f.png","https://d8j0ntlcm91z4.cloudfront.net/user_3Fp93g3AABsPKODQxzIxBVAjWHa/hf_20261220_204726_9e292cea-8dd1-47de-a2e0-38e99df2bc42.0122d74cef4e84da78c92ee46c422be0715f1c91e2f05442bd9a760928a755c7.png"];
+  function initQuotes() {
+    document.querySelectorAll("[data-qrot]").forEach(function (box) {
+      var qs = box.querySelectorAll(".q"), ds = box.querySelectorAll(".qdots i"), i = 0;
+      if (qs.length < 2) return;
+      setInterval(function () {
+        qs[i].classList.remove("on"); if (ds[i]) ds[i].classList.remove("on");
+        i = (i + 1) % qs.length;
+        qs[i].classList.add("on"); if (ds[i]) ds[i].classList.add("on");
+      }, 7000);
+    });
+  }
   function initBg() {
     var hero = document.querySelector(".hero3d"), img = hero && hero.querySelector(".h3-bg img"); if (!img) return;
     var orig = img.getAttribute("src"), q = (location.search.match(/[?&]bg=([0-5])/) || [])[1], cur = q || get("pt3-bg") || "1";
@@ -727,5 +746,5 @@
   }
 
   window.PT = { buy: buy, prodByTitle: prodByTitle, user: user, toast: toast };
-  document.addEventListener("DOMContentLoaded", function () { renderHomeSel(); renderSel(); initArea(); initAdmin(); initPop(); initRev(); initBg(); });
+  document.addEventListener("DOMContentLoaded", function () { renderHomeSel(); renderSel(); initArea(); initAdmin(); initRev(); initBg(); initQuotes(); });
 })();
