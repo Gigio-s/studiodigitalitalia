@@ -31,7 +31,7 @@
   + '<h3><span>6.</span> Sfondo della Home</h3><ul>'
   + '<li>' + OK + 'Cinque sfondi nuovi ricreati dal tuo studio, più professionali del bosco: li cambi con i pulsanti <strong>Sfondo 1-5</strong> in basso a destra della Home. "Bosco" rimette quello di prima.</li></ul>'
   + '<h3><span>5.</span> Le vostre parole</h3><ul>'
-  + '<li>' + OK + 'I 28 messaggi arrivati su WhatsApp dopo il sondaggio su Instagram, riportati <strong>così come sono</strong>, nella pagina <a href="recensioni.html">Le vostre parole</a>, divisi per percorsi individuali, oli, Bioanalogia, corsi e incontri.</li>'
+  + '<li>' + OK + 'I messaggi arrivati su WhatsApp dopo il sondaggio su Instagram, riportati <strong>così come sono</strong>, nella pagina <a href="recensioni.html">Le vostre parole</a>, divisi per percorsi individuali, oli, Bioanalogia, corsi e incontri.</li>'
   + '<li>' + OK + 'Una scelta di tre in Home, nelle pagine Counseling, Benessere olistico e Corsi.</li>'
   + '<li>Senza nomi: solo M.F., che ha firmato. Prima di pubblicare serve l\'ok di chi li ha scritti.</li></ul>'
   + '<div class="todo"><strong>Cosa ci serve da te</strong><ul>'

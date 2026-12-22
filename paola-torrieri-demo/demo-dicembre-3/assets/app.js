@@ -2,7 +2,7 @@
    Dati dimostrativi salvati solo in questo browser (localStorage).
    In produzione: Supabase (account e accessi), Stripe (pagamenti), piattaforma video protetta, servizio newsletter. */
 (function () {
-  var KEY = "pt3-db", SKEY = "pt3-sess", AKEY = "pt3-admin", VER = 2;
+  var KEY = "pt3-db", SKEY = "pt3-sess", AKEY = "pt3-admin", VER = 3;
   var memo = {};
   function get(k, ses) { try { return (ses ? sessionStorage : localStorage).getItem(k); } catch (e) { return memo[k] || null; } }
   function put(k, v, ses) { try { if (v === null) (ses ? sessionStorage : localStorage).removeItem(k); else (ses ? sessionStorage : localStorage).setItem(k, v); } catch (e) { memo[k] = v; } }
@@ -25,6 +25,18 @@
         lessons: [L("Benvenuta: come usare il corso", "4:30"), L("Cosa sono le emozioni", "12:10"), L("Riconoscere ciò che senti", "14:45"), L("Dare un nome alle emozioni", "11:20"), L("Le emozioni nelle relazioni", "16:05"), L("Un piccolo piano per le prossime settimane", "9:40")],
         ex: ["Cosa ti aspetti da questo percorso? Scrivi tre parole.", "Ripensa a ieri: quale emozione è stata più presente?", "Quando senti un'emozione forte, dove la senti nel corpo?", "Scegli un'emozione di oggi e dalle un nome preciso. Com'è cambiata?", "Con chi ti è più difficile esprimere quello che provi? Perché?", "Scrivi un piccolo impegno per le prossime due settimane."],
         mats: ["Schede degli esercizi (PDF)", "La mappa delle emozioni (PDF)"] },
+      { id: "c-ner", type: "corso", title: "Neroli: La Cura dei tuoi Talenti", short: "Neroli", price: 25, cover: "oli-goccia.jpg", status: "pubblicato", gift: [],
+        desc: "Corso online sull'olio, con la sua meditazione guidata.", lessons: [] },
+      { id: "c-zen", type: "corso", title: "Zenzero: Il Coraggio di Agire", short: "Zenzero", price: 25, cover: "oli-respiro.jpg", status: "pubblicato", gift: [],
+        desc: "Corso online sull'olio, con la sua meditazione guidata.", lessons: [] },
+      { id: "c-mir", type: "corso", title: "Mirra: Sentirti al Sicuro", short: "Mirra", price: 25, cover: "oli-mani.jpg", status: "pubblicato", gift: [],
+        desc: "Corso online sull'olio, con la sua meditazione guidata.", lessons: [] },
+      { id: "c-tea", type: "corso", title: "Tea Tree Olio della Purificazione - Maschile e Femminile", short: "Tea Tree", price: 25, cover: "mare-alba.jpg", status: "pubblicato", gift: [],
+        desc: "Corso online sull'olio, con la sua meditazione guidata.", lessons: [] },
+      { id: "c-pat", type: "corso", title: "Patchouli: Ritrovare il proprio Centro", short: "Patchouli", price: 25, cover: "bosco-pastello.jpg", status: "pubblicato", gift: [],
+        desc: "Corso online sull'olio, con la sua meditazione guidata.", lessons: [] },
+      { id: "c-cop", type: "corso", title: "Copaiba: Il Balsamo Interiore", short: "Copaiba", price: 25, cover: "online-zoom2.jpg", status: "pubblicato", gift: [],
+        desc: "Corso online sull'olio, con la sua meditazione guidata.", lessons: [] },
       { id: "c-gen", type: "corso", title: "Genitori di adolescenti: comunicare senza litigare", short: "Genitori di adolescenti", price: 89, cover: "famiglia.jpg", status: "pubblicato", gift: ["l-libro"],
         desc: "4 incontri serali su Zoom. Le registrazioni restano qui.",
         lessons: [L("Incontro 1: capire l'adolescenza", "1:28:00"), L("Incontro 2: ascoltare senza giudicare", "1:31:00"), L("Incontro 3: regole, limiti e negoziazione", "1:26:00"), { t: "Incontro 4: gestire i conflitti", dur: "in diretta il 5 febbraio", video: false }],
@@ -34,7 +46,7 @@
         desc: "3 video-lezioni per conoscere il metodo.",
         lessons: [L("Che cos'è la Bioanalogia", "10:00"), { t: "Il metodo in pratica", dur: "", video: false }, { t: "Domande e risposte", dur: "", video: false }] },
       { id: "c-oli", type: "presenza", title: "Oli essenziali ed emozioni: laboratorio pratico", short: "Laboratorio oli ed emozioni", price: 45, cover: "paola-fucsia.jpg", status: "pubblicato", gift: [],
-        desc: "In studio a Vicenza, sabato 17 gennaio 2027. Dopo l'incontro qui trovi i materiali.", lessons: [], mats: ["Programma dell'incontro (PDF)", "Schede degli oli (dopo l'incontro)"] },
+        desc: "In studio a Vicenza, sabato 16 gennaio 2027. Dopo l'incontro qui trovi i materiali.", lessons: [], mats: ["Programma dell'incontro (PDF)", "Schede degli oli (dopo l'incontro)"] },
       { id: "x-dic", type: "meditazione", title: "Meditazione di dicembre: lasciare andare", short: "Il regalo di dicembre", price: 0, cover: "luce.jpg", status: "riservato", gift: [],
         desc: "12 minuti per chiudere l'anno con gentilezza. Riservata a chi ha l'area clienti.", lessons: [] },
       { id: "m-resp", type: "meditazione", title: "Ritorno al respiro", short: "Ritorno al respiro", price: 12, cover: "oli-mani.jpg", status: "pubblicato", gift: [],
@@ -71,7 +83,7 @@
     events: [
       { id: "e1", pid: "*", t: "Meditazione di gruppo per le clienti", date: "2027-01-08", time: "21:00", where: "Zoom" },
       { id: "e2", pid: "c-gen", t: "Genitori di adolescenti: incontro 4", date: "2027-02-05", time: "20:30", where: "Zoom" },
-      { id: "e3", pid: "c-oli", t: "Laboratorio oli ed emozioni", date: "2027-01-17", time: "10:00", where: "Studio di Vicenza" },
+      { id: "e3", pid: "c-oli", t: "Laboratorio oli ed emozioni", date: "2027-01-16", time: "10:00", where: "Studio di Vicenza" },
       { id: "e4", pid: "c-ie", t: "Domande e risposte sul corso Intelligenza emotiva", date: "2027-01-21", time: "19:00", where: "Zoom" }
     ],
     board: [
