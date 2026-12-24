@@ -47,6 +47,15 @@
 <link rel="stylesheet" href="assets/css/dgtl.css?v=202611190831">
 <link rel="stylesheet" href="assets/css/sdi.css?v=202611190831">
 <link rel="stylesheet" href="assets/css/dgtl-d.css?v=202611190831">
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:22px;height:100%;align-content:center}
+.cal i{font-style:normal;aspect-ratio:1;border:1px solid rgba(255,255,255,.13);border-radius:6px;font-size:.62rem;color:rgba(255,255,255,.45);padding:4px 5px}
+.cal i.p{background:#0099FF;color:#fff;border-color:#0099FF}.cal i.r{background:#fff;color:#141416}.cal i.s{border-color:#0099FF;color:#5CBDFF}
+.calw{border:1px solid rgba(255,255,255,.13);border-radius:12px;background:#1b1c20;display:flex;flex-direction:column;justify-content:center}
+.calw p{padding:0 22px 18px;font-size:.78rem;color:#A6ACB3;margin:0}.calw p b{color:#fff;font-weight:600}
+.budg{border:1px solid #0099FF;border-radius:12px;padding:24px 26px;margin-top:20px;color:#D3D6DB}.budg b{color:#fff}
+@media(max-width:700px){.cal{padding:16px;gap:4px}}
+</style>
 </head>
 <body data-pal="sky" data-st="mod" data-v="A" data-c="0" data-bgp="grafite" data-cp="orig" data-ls="s" data-dark="no" data-pop="no" data-alogo="dgtl" data-acap="no" data-alay="fila" data-ahdr="c" data-astyle="c" data-asz="l" data-ahh="media" data-amov="si" data-afar="si" data-alg="si" data-fh="familjen" data-fb="dm" data-lh="chiaro" data-d="1" data-dbg="griglia" data-dled="no" data-dgrid="no" data-dgrain="si" data-dglow="no" data-pg="int">
 <svg class="bg-logos" aria-hidden="true" focusable="false"><defs>
@@ -59,7 +68,7 @@
   <div class="wrap">
     <div class="l">
       <a href="index.html" class="vb logo logo-t" id="logoH" aria-label="studio dgtl, home"><span class="logo-studio">studio</span><span class="logo-dgtl">dgtl<span class="logo-dot"></span></span></a>
-      <nav class="vb links"><a href="settori.html">Settori</a><a href="portfolio.html">Portfolio</a><a href="pacchetti.html">Pacchetti</a><a href="chi-siamo.html">Chi siamo</a><a href="faq.html">FAQ</a></nav>
+      <nav class="vb links"><a href="settori.html">Settori</a><a href="portfolio.html">Portfolio</a><a href="pacchetti.html">Pacchetti</a><a href="social-e-campagne.html">Social</a><a href="chi-siamo.html">Chi siamo</a><a href="faq.html">FAQ</a></nav>
     </div>
     <div class="r">
       <span class="socials"><a class="soc" href="https://www.linkedin.com/company/studio-digital-italia/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span>
@@ -70,7 +79,7 @@
   </div>
 </header>
 <div class="mnav" id="mnav" aria-hidden="true">
-  <a class="ml" href="settori.html">Settori</a><a class="ml" href="portfolio.html">Portfolio</a><a class="ml" href="pacchetti.html">Pacchetti</a><a class="ml" href="chi-siamo.html">Chi siamo</a><a class="ml" href="faq.html">FAQ</a>
+  <a class="ml" href="settori.html">Settori</a><a class="ml" href="portfolio.html">Portfolio</a><a class="ml" href="pacchetti.html">Pacchetti</a><a class="ml" href="social-e-campagne.html">Social e campagne</a><a class="ml" href="chi-siamo.html">Chi siamo</a><a class="ml" href="faq.html">FAQ</a>
   <div class="msoc"><a class="soc" href="https://www.linkedin.com/company/studio-digital-italia/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a></div>
   <div class="vb msec"><a href="area-plus.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accedi all'area clienti</a></div><div class="vb mcta"><a href="index.html#contatti" class="btn btn-light">Richiedi preventivo</a></div>
 </div>
@@ -81,7 +90,7 @@
     <div class="crumb"><a href="index.html">Home</a> / Termini</div>
     <div class="eyebrow rv">Documento legale</div>
     <h1 class="rv d1">Termini e <em>condizioni</em></h1>
-    <p class="lg-upd rv d2">Ultimo aggiornamento: 16 novembre 2026 - studio dgtl (titolare: Luca Ramacciato)</p>
+    <p class="lg-upd rv d2">Ultimo aggiornamento: 24 dicembre 2026 - studio dgtl (titolare: Luca Ramacciato)</p>
   </div>
 </section>
 <section class="block" style="padding-top:12px">
@@ -117,12 +126,12 @@
 
     <h3>Non vendiamo e non promettiamo</h3>
     <ul>
-      <li>Campagne pubblicitarie a pagamento (Google Ads, Meta Ads o simili)</li>
+      <li>Risultati garantiti dalle campagne pubblicitarie (Google Ads, Meta Ads o simili)</li>
       <li>Incrementi garantiti di fatturato, clienti o vendite</li>
       <li>Posizionamenti garantiti sui motori di ricerca (Google, Bing, ecc.)</li>
       <li>Risultati certi entro tempi prestabiliti in termini di traffico o conversioni</li>
       <li>Strategie di growth hacking, funnel marketing o metodi "segreti"</li>
-      <li>Sponsorizzazioni, influencer marketing o campagne virali</li>
+      <li>Influencer marketing o campagne virali</li>
     </ul>
 
     <div class="lg-box nota">
@@ -149,7 +158,7 @@
     <p>In tutti i pacchetti, dopo la consegna il sito rimane nella piena disponibilità del cliente, che ne riceve file e accessi. Gestione, aggiornamenti e manutenzione successivi sono a carico del cliente, salvo sottoscrizione di un pacchetto di manutenzione mensile.</p>
 
     <h3>Servizi aggiuntivi e manutenzione</h3>
-    <p>Tutti i pacchetti possono essere integrati con servizi opzionali (manutenzione e gestione mensile, Google Business, gestione social, SEO locale, landing page, restyling). Ogni servizio aggiuntivo è regolato da preventivo scritto separato accettato dal cliente. I servizi a canone mensile sono dovuti a partire dalla data di pubblicazione del sito online (go-live), sono rinnovabili automaticamente di mese in mese e disdicibili con preavviso scritto di 30 giorni.</p>
+    <p>Tutti i pacchetti possono essere integrati con servizi opzionali (manutenzione e gestione mensile, Google Business, gestione social, campagne pubblicitarie, SEO locale, landing page, restyling). Ogni servizio aggiuntivo è regolato da preventivo scritto separato accettato dal cliente. I servizi a canone mensile sono dovuti a partire dalla data di pubblicazione del sito online (go-live), hanno queste durate: la manutenzione ha durata annuale e si rinnova ogni 12 mesi, salvo disdetta scritta almeno 30 giorni prima della scadenza; la gestione social dura almeno 3 mesi e poi prosegue di mese in mese, con disdetta scritta di 30 giorni; gli altri canoni proseguono di mese in mese, con disdetta scritta di 30 giorni.</p>
   </section>
 <section class="lg-sec" id="avvio">
     <h2>4. Avvio del progetto e materiali</h2>
@@ -197,7 +206,7 @@
     <p>I siti realizzati con WordPress utilizzano temi, plugin e componenti di terze parti, soggetti alle rispettive licenze (generalmente GPL). studio dgtl utilizza esclusivamente componenti con licenza compatibile con l'uso commerciale. I temi premium eventualmente acquistati per il progetto vengono inclusi nel preventivo e consegnati con il sito.</p>
 
     <h3>Hosting e dominio</h3>
-    <p>Il dominio e l'hosting possono essere intestati direttamente al cliente o gestiti da studio dgtl e trasferiti alla consegna, secondo quanto concordato nel preventivo. I costi annuali di rinnovo dominio e hosting sono sempre a carico del cliente.</p>
+    <p>Il dominio e l'hosting possono essere intestati direttamente al cliente o gestiti da studio dgtl e trasferiti alla consegna, secondo quanto concordato nel preventivo. Con un piano di manutenzione attivo, rinnovo del dominio e hosting sono inclusi nel canone. Senza manutenzione sono a carico del cliente.</p>
   </section>
 <section class="lg-sec" id="gestione">
     <h2>7. Gestione continuativa e manutenzione mensile</h2>
@@ -206,7 +215,7 @@
       <li>Riprogettazione grafica o strutturale del sito</li>
       <li>Aggiunta di nuove sezioni o funzionalità non previste</li>
       <li>Interventi di emergenza causati da modifiche non autorizzate del cliente</li>
-      <li>Attività di marketing o pubblicità a pagamento</li>
+      <li>Gestione social e campagne pubblicitarie, regolate da preventivo separato</li>
     </ul>
     <p>Le attività extra vengono preventivate separatamente e richiedono approvazione scritta prima di essere eseguite.</p>
 
@@ -239,7 +248,7 @@
     <p>Il cliente può recedere in qualsiasi momento comunicandolo per iscritto. In tal caso, l'acconto versato non è rimborsabile se i lavori sono già stati avviati. studio dgtl addebiterà le attività svolte fino alla data di recesso in proporzione al corrispettivo totale concordato.</p>
 
     <h3>Manutenzione mensile - Disdetta del canone</h3>
-    <p>Il cliente può disdire il canone mensile in qualsiasi momento con preavviso scritto di 30 giorni. studio dgtl consegnerà tutti gli accessi al sito entro 15 giorni dalla disdetta effettiva, previo saldo di eventuali importi dovuti.</p>
+    <p>Il cliente può disdire i canoni alle scadenze indicate al punto 3, con preavviso scritto di 30 giorni. studio dgtl consegnerà tutti gli accessi al sito entro 15 giorni dalla disdetta effettiva, previo saldo di eventuali importi dovuti.</p>
 
     <h3>Disdetta da parte di studio dgtl</h3>
     <p>studio dgtl si riserva il diritto di recedere dal contratto con preavviso scritto di 30 giorni, o immediatamente in caso di comportamento scorretto, contenuti illegali o mancato pagamento reiterato. In caso di recesso da parte di studio dgtl senza giusta causa, verranno rimborsate le somme pagate anticipatamente per servizi non ancora erogati.</p>
@@ -271,15 +280,15 @@
   <div class="wrap">
     <div class="ft">
       <div><a href="index.html" class="vb logo logo-b logo-ftb" aria-label="studio dgtl, home"><img src="assets/img/dgtl/studio-dgtl_chiaro.svg" alt="studio dgtl" width="160" height="41"></a><p>Siti web e SEO locale per le imprese di Vicenza e provincia.</p></div>
-      <div><h5>Sito</h5><ul><li><a href="settori.html">Settori</a></li><li><a href="realizzazione-siti-web-vicenza.html">Siti web a Vicenza</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="pacchetti.html">Pacchetti</a></li></ul></div>
+      <div><h5>Sito</h5><ul><li><a href="settori.html">Settori</a></li><li><a href="realizzazione-siti-web-vicenza.html">Siti web a Vicenza</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="pacchetti.html">Pacchetti</a></li><li><a href="social-e-campagne.html">Social e campagne</a></li></ul></div>
       <div><h5>Info</h5><ul><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="faq.html">FAQ</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="termini.html">Termini</a></li></ul></div>
       <div><h5>Contatti</h5><ul><li><a href="mailto:luca@studiodigitalitalia.it">Email</a></li><li><a href="area-plus.html">Area clienti</a></li><li><a href="https://www.linkedin.com/company/studio-digital-italia/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="realizzazione-siti-web-vicenza.html">Vicenza (VI)</a></li></ul></div>
     </div>
     <div class="fb"><span>© 2026 studio dgtl · P.IVA 04400570240</span></div>
   </div>
 </footer><!--/DGTL-FT-->
-<script src="assets/js/sdi.js?v=202611190831"></script>
-<script src="assets/js/chat.js?v=202611302300" defer></script>
+<script src="assets/js/sdi.js?v=202612241000"></script>
+<script src="assets/js/chat.js?v=202612241000" defer></script>
 <script src="assets/js/dgtl.js?v=202611190831"></script>
 </body>
 </html>

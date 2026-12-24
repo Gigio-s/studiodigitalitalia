@@ -1223,6 +1223,15 @@ body[data-v="B"] .sc-tip{display:none!important}
 
 .ve{display:none!important}
 </style>
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:22px;height:100%;align-content:center}
+.cal i{font-style:normal;aspect-ratio:1;border:1px solid rgba(255,255,255,.13);border-radius:6px;font-size:.62rem;color:rgba(255,255,255,.45);padding:4px 5px}
+.cal i.p{background:#0099FF;color:#fff;border-color:#0099FF}.cal i.r{background:#fff;color:#141416}.cal i.s{border-color:#0099FF;color:#5CBDFF}
+.calw{border:1px solid rgba(255,255,255,.13);border-radius:12px;background:#1b1c20;display:flex;flex-direction:column;justify-content:center}
+.calw p{padding:0 22px 18px;font-size:.78rem;color:#A6ACB3;margin:0}.calw p b{color:#fff;font-weight:600}
+.budg{border:1px solid #0099FF;border-radius:12px;padding:24px 26px;margin-top:20px;color:#D3D6DB}.budg b{color:#fff}
+@media(max-width:700px){.cal{padding:16px;gap:4px}}
+</style>
 </head>
 <body data-pal="sky" data-st="mod" data-v="A" data-c="0" data-bgp="grafite" data-cp="orig" data-ls="s" data-dark="no" data-pop="si" data-alogo="dgtl" data-acap="no" data-alay="fila" data-ahdr="c" data-astyle="c" data-asz="l" data-ahh="media" data-amov="si" data-afar="si" data-alg="si" data-fh="familjen" data-fb="dm" data-lh="chiaro" data-d="1" data-dbg="griglia" data-dled="si" data-dgrid="no" data-dgrain="si" data-dglow="si">
 <svg class="va bg-logos" aria-hidden="true" focusable="false"><defs>
@@ -1242,6 +1251,7 @@ body[data-v="B"] .sc-tip{display:none!important}
         <a href="settori.html">Settori</a>
         <a href="portfolio.html">Portfolio</a>
         <a href="pacchetti.html">Pacchetti</a>
+        <a href="social-e-campagne.html">Social</a>
         <a href="chi-siamo.html">Chi siamo</a>
         <a href="faq.html">FAQ</a>
       </nav>
@@ -1268,7 +1278,7 @@ body[data-v="B"] .sc-tip{display:none!important}
   <a class="ml" href="portfolio.html">Portfolio</a>
   <a class="ml" href="pacchetti.html">Pacchetti</a>
   <a class="ml" href="faq.html">FAQ</a>
-  <a class="ml" href="chi-siamo.html">Chi siamo</a>
+  <a class="ml" href="social-e-campagne.html">Social e campagne</a><a class="ml" href="chi-siamo.html">Chi siamo</a>
   <a class="va ml" href="area-plus.html">Area clienti</a>
   <div class="msoc"><a class="soc" href="https://www.linkedin.com/company/studio-digital-italia/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a></div>
   <div class="vb msec"><a href="area-plus.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accedi all'area clienti</a></div><div class="vb mcta"><a href="#contatti" class="btn btn-light">Richiedi preventivo</a></div>
@@ -1488,7 +1498,7 @@ body[data-v="B"] .sc-tip{display:none!important}
     <div class="eyebrow rv">Prezzi</div>
     <h2 class="rv d1" style="font-size:clamp(2rem,3.6vw,2.6rem);margin:12px auto 14px;max-width:16ch">Prezzi <span class="kw">chiari</span>. Il resto lo gestiamo noi.</h2>
     <p class="lead rv d2" style="max-width:40ch">Prezzi finali, senza IVA (regime forfettario). Il dominio e gli accessi restano sempre tuoi.</p>
-    <div class="toggle rv d2" id="ptg"><button class="on" data-p="siti">Siti</button><button data-p="man">Manutenzione <small>disdici quando vuoi</small></button></div>
+    <div class="toggle rv d2" id="ptg"><button class="on" data-p="siti">Siti</button><button data-p="man">Manutenzione <small>contratto annuale</small></button></div>
   </div>
   <div class="wrap">
     <div class="plans" id="plans-siti">
@@ -1518,7 +1528,10 @@ body[data-v="B"] .sc-tip{display:none!important}
       <div><b>Landing page <span>700 €</span></b><p>Pagina singola per una campagna o un servizio.</p></div>
       <div><b>Restyling sito <span>800 €</span></b><p>Rifacimento grafico di un sito esistente.</p></div>
       <div><b>SEO locale <span>250 € / mese</span></b><p>Posizionamento continuo sulla tua zona.</p></div>
-      <div><b>Social <span>130 - 300 € / mese</span></b><p>Gestione contenuti social, in base al piano.</p></div>
+      <div><b>Gestione social <span>da 260 € / mese</span></b><p>Tre piani: a distanza, di persona, full. <a href="social-e-campagne.html" style="color:#5CBDFF">Vedi</a></p></div>
+      <div><b>Avvio social <span>1.300 €</span></b><p>Profili, foto e video, primi contenuti.</p></div>
+      <div><b>Campagne Google e Meta <span>400 - 1.800 €</span></b><p>A campagna. Budget pubblicitario a parte.</p></div>
+      <div><b>Logo e immagine <span>da 1.000 €</span></b><p>Logo, colori, caratteri e modelli per i social.</p></div>
     </div>
   </div>
 </section>
@@ -1532,7 +1545,7 @@ body[data-v="B"] .sc-tip{display:none!important}
       <div class="qa rv"><h3>Quanto tempo serve per avere il sito online?</h3><p>Circa 7 giorni dal via, quando abbiamo testi, foto e accessi. Per i progetti su misura i tempi sono nel preventivo.</p></div>
       <div class="qa rv"><h3>Come funziona il pagamento?</h3><p>50% all'avvio e 50% alla consegna, con bonifico. Prima di iniziare ricevi un preventivo scritto e numerato. I prezzi sono finali, senza IVA (regime forfettario).</p></div>
       <div class="qa rv"><h3>Il dominio e il sito restano miei?</h3><p>Sì. Dominio e accessi sono intestati a te: se un giorno cambi fornitore, porti via tutto.</p></div>
-      <div class="qa rv"><h3>Serve per forza la manutenzione?</h3><p>No, è facoltativa e si disdice quando vuoi. Serve a tenere il sito aggiornato, sicuro e con backup, senza pensarci tu.</p></div>
+      <div class="qa rv"><h3>Serve per forza la manutenzione?</h3><p>No, è facoltativa. Se la scegli, il contratto è annuale. Serve a tenere il sito aggiornato, sicuro e con backup, senza pensarci tu.</p></div>
       <div class="qa rv"><h3>Cos'è la SEO locale?</h3><p>Ottimizziamo sito e scheda Google per chi cerca vicino a te, comune per comune. Così arrivano contatti dal territorio, non traffico a caso.</p></div>
       <div class="qa rv"><h3>Posso vedere un esempio per il mio settore?</h3><p data-tb="Sì: nel portfolio trovi i siti che abbiamo realizzato, con il punto di partenza e le scelte fatte. Se vuoi, ti prepariamo un'anteprima pensata per la tua attività.">Sì: nell'area demo trovi le demo divise per settore. Lasci i tuoi dati ed entri subito, poi ti mostriamo quella più vicina alla tua attività.</p></div>
     </div>
@@ -1548,8 +1561,8 @@ body[data-v="B"] .sc-tip{display:none!important}
         <div class="eyebrow">Contatti</div>
         <h2 style="margin-top:12px">Parliamo del tuo <span class="kw">sito</span></h2>
         <p class="lead">Preventivo gratuito e senza impegno. Ti diciamo cosa farebbe la differenza per la tua attività.</p>
-        <form class="mail" id="mf"><input type="email" id="me" required placeholder="la-tua@email.it" aria-label="La tua email"><button class="btn btn-light btn-lg" type="submit">Richiedi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
-        <p class="fine">Oppure scrivici a <a href="mailto:lorenzo@studiodigitalitalia.it">lorenzo@studiodigitalitalia.it</a></p>
+        <form class="mail" id="mf"><input type="text" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><input type="email" id="me" required placeholder="la-tua@email.it" aria-label="La tua email"><button class="btn btn-light btn-lg" type="submit">Richiedi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+        <p class="fine">Oppure scrivici a <a href="mailto:lorenzo@studiodigitalitalia.it">lorenzo@studiodigitalitalia.it</a>. Inviando la richiesta confermi di aver letto l'<a class="c-link" href="privacy.html">informativa privacy</a></p>
       </div>
     </div>
   </div>
@@ -1634,7 +1647,7 @@ body[data-v="B"] .sc-tip{display:none!important}
       <div class="c-plan c-pop"><h3>Sito Pro <small>Il più scelto</small></h3><p class="c-amt">1.800 €<small>una tantum</small></p><ul class="c-list"><li>Tutto del Sito Base</li><li>Pagine extra e sezioni su misura</li><li>SEO locale avanzata, più comuni</li><li>Google Business Profile impostato</li><li>Prenotazioni o funzioni dedicate</li></ul><a class="c-btn c-btn-p" href="#c-contatti">Richiedi preventivo</a></div>
       <div class="c-plan"><h3>Su Misura</h3><p class="c-amt">Su preventivo</p><ul class="c-list"><li>E-commerce e negozi online</li><li>Gestionali e integrazioni</li><li>Progetti multilingua</li></ul><a class="c-btn c-btn-s" href="#c-contatti">Richiedi preventivo</a></div>
     </div>
-    <p class="c-man">Manutenzione: Light 59 € · Plus 119 € · Full 199 € al mese, si disdice quando vuoi. <a class="c-link" href="pacchetti.html">Servizi extra e dettagli in Pacchetti</a></p>
+    <p class="c-man">Manutenzione: Light 59 € · Plus 119 € · Full 199 € al mese, contratto annuale. <a class="c-link" href="pacchetti.html">Servizi extra e dettagli in Pacchetti</a></p>
   </div>
 </section>
 <section class="c-sec c-white" id="c-faq">
@@ -1644,7 +1657,7 @@ body[data-v="B"] .sc-tip{display:none!important}
       <div class="c-qa"><h3>Quanto tempo serve per avere il sito online?</h3><p>Circa 7 giorni dal via, quando abbiamo testi, foto e accessi. Per i progetti su misura i tempi sono nel preventivo.</p></div>
       <div class="c-qa"><h3>Come funziona il pagamento?</h3><p>50% all'avvio e 50% alla consegna, con bonifico. Prima di iniziare ricevi un preventivo scritto e numerato. I prezzi sono finali, senza IVA (regime forfettario).</p></div>
       <div class="c-qa"><h3>Il dominio e il sito restano miei?</h3><p>Sì. Dominio e accessi sono intestati a te: se un giorno cambi fornitore, porti via tutto.</p></div>
-      <div class="c-qa"><h3>Serve per forza la manutenzione?</h3><p>No, è facoltativa e si disdice quando vuoi. Serve a tenere il sito aggiornato, sicuro e con backup, senza pensarci tu.</p></div>
+      <div class="c-qa"><h3>Serve per forza la manutenzione?</h3><p>No, è facoltativa. Se la scegli, il contratto è annuale. Serve a tenere il sito aggiornato, sicuro e con backup, senza pensarci tu.</p></div>
       <div class="c-qa"><h3>Cos'è la SEO locale?</h3><p>Ottimizziamo sito e scheda Google per chi cerca vicino a te, comune per comune. Così arrivano contatti dal territorio, non traffico a caso.</p></div>
       <div class="c-qa"><h3>Posso vedere un esempio per il mio settore?</h3><p>Sì: nel portfolio trovi i siti che abbiamo realizzato, con il punto di partenza e le scelte fatte. Se vuoi, ti prepariamo un'anteprima pensata per la tua attività.</p></div>
     </div>
@@ -1656,12 +1669,13 @@ body[data-v="B"] .sc-tip{display:none!important}
     <p class="c-num">06 - Contatti</p>
     <h2>Parliamo del tuo <span class="c-box">sito</span></h2>
     <p class="c-lead">Preventivo gratuito e senza impegno. Ti diciamo cosa farebbe la differenza per la tua attività.</p>
-    <form class="c-form" id="mfc" action="mailto:luca@studiodigitalitalia.it" method="get" enctype="text/plain">
-      <input type="hidden" name="subject" value="Richiesta preventivo sito">
-      <label class="c-sr" for="mec">La tua email</label><input type="email" id="mec" name="body" required placeholder="la-tua@email.it">
+    <form class="c-form" id="mfc" method="post">
+      <input type="text" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <label class="c-sr" for="mec">La tua email</label><input type="email" id="mec" name="email" required placeholder="la-tua@email.it">
+      <label class="c-sr" for="mtl">Il tuo telefono, facoltativo</label><input type="tel" id="mtl" name="telefono" placeholder="Telefono (facoltativo)">
       <button class="c-btn c-btn-p" type="submit">Richiedi preventivo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </form>
-    <p class="c-fine">Oppure scrivici a <a class="c-link" href="mailto:lorenzo@studiodigitalitalia.it">lorenzo@studiodigitalitalia.it</a></p>
+    <p class="c-fine">Oppure scrivici a <a class="c-link" href="mailto:lorenzo@studiodigitalitalia.it">lorenzo@studiodigitalitalia.it</a>. Inviando la richiesta confermi di aver letto l'<a class="c-link" href="privacy.html">informativa privacy</a></p>
   </div>
 </section>
 </main>
@@ -1671,7 +1685,7 @@ body[data-v="B"] .sc-tip{display:none!important}
   <div class="wrap">
     <div class="ft">
       <div><a href="#" class="vb logo logo-b logo-ftb" aria-label="Studio Digital, home"><img id="logoF" src="assets/img/dgtl/studio-dgtl_chiaro.svg" alt="Studio Digital" width="160" height="41"></a><a href="#" class="va logo logo-img logo-ft"><img src="assets/img/logo-sdi.png" alt=""><span>studio dgtl</span></a><p>Siti web e SEO locale per le imprese di Vicenza e provincia.</p></div>
-      <div><h5>Sito</h5><ul><li><a href="settori.html">Settori</a></li><li><a href="realizzazione-siti-web-vicenza.html">Siti web a Vicenza</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="pacchetti.html">Pacchetti</a></li><li><a href="#studio">Componi il tuo sito</a></li></ul></div>
+      <div><h5>Sito</h5><ul><li><a href="settori.html">Settori</a></li><li><a href="realizzazione-siti-web-vicenza.html">Siti web a Vicenza</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="pacchetti.html">Pacchetti</a></li><li><a href="social-e-campagne.html">Social e campagne</a></li><li><a href="#studio">Componi il tuo sito</a></li></ul></div>
       <div><h5>Info</h5><ul><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="faq.html">FAQ</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="termini.html">Termini</a></li></ul></div>
       <div><h5>Contatti</h5><ul><li><a href="mailto:luca@studiodigitalitalia.it">Email</a></li><li class="va"><a href="area-riservata.html">Area demo</a></li><li><a href="area-plus.html">Area clienti</a></li><li><a href="https://www.linkedin.com/company/studio-digital-italia/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="realizzazione-siti-web-vicenza.html">Vicenza (VI)</a></li></ul></div>
     </div>
@@ -1700,7 +1714,7 @@ const SECT=[
  {n:'Agriturismi',img:'masseria-hero',u:'agriturismotuo.it',t:'Cucina dell\'orto e camere in campagna',s:'Richiedi disponibilità',f:'Camere · Cucina · Stagioni'},
  {n:'Immobiliare',img:'casa-hero',u:'casatua.it',t:'La casa giusta, in zona',s:'Richiedi una valutazione',f:'Vendita · Affitto · Valutazione'},
  {n:'Onoranze',lk:'lk-fog',u:'onoranzetue.it',t:'Vicini alle famiglie, sempre',s:'Reperibili 24 ore su 24',f:'Servizi · Necrologi · Contatti'},
- {n:'Pasticcerie',img:'vinci-bancone',u:'pasticceriatua.it',t:'Dolci del laboratorio, ogni mattina',s:'Ordina per i tuoi eventi',f:'Prodotti · Ordini · Orari'},
+ {n:'Pasticcerie',lk:'lk-cobalt',u:'pasticceriatua.it',t:'Dolci del laboratorio, ogni mattina',s:'Ordina per i tuoi eventi',f:'Prodotti · Ordini · Orari'},
  {n:'Professionisti',lk:'lk-sand',u:'studiotuo.it',t:'Consulenza chiara, su appuntamento',s:'Prenota una chiamata',f:'Servizi · Chi sono · Contatti'},
  {n:'Cucina tipica',img:'masseria-cibo',u:'osteriatua.it',t:'Piatti di casa, prodotti del territorio',s:'Prenota il tuo tavolo',f:'Menu · Eventi · Dove siamo'}
 ];
@@ -1806,9 +1820,14 @@ addEventListener('load',wires);addEventListener('resize',wires);setTimeout(wires
  });
 })();
 
-(function(){const f=document.getElementById('mfc');if(f)f.onsubmit=e=>{e.preventDefault();location.href='mailto:luca@studiodigitalitalia.it?subject='+encodeURIComponent('Richiesta preventivo sito')+'&body='+encodeURIComponent('Ciao, vorrei un preventivo per il sito della mia attività.\nLa mia email: '+document.getElementById('mec').value)}})();
-// form: apre la mail con la richiesta (nessun invio automatico)
-$('mf').onsubmit=e=>{e.preventDefault();location.href='mailto:luca@studiodigitalitalia.it?subject='+encodeURIComponent('Richiesta preventivo sito')+'&body='+encodeURIComponent('Ciao, vorrei un preventivo per il sito della mia attività.\nLa mia email: '+$('me').value)};
+function inviaRichiesta(form,email){var b=form.querySelector('button'),m=form.parentNode.querySelector('.esito');if(!m){m=document.createElement('p');m.className='esito';m.setAttribute('role','status');m.style.cssText='margin-top:12px;font-weight:600';form.after(m)}
+  if(form.sito_web&&form.sito_web.value)return;b.disabled=true;m.textContent='Invio in corso...';
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'914e01eb-8c00-4420-9d4e-87762a6558c6',from_name:'Sito studio dgtl',subject:'Richiesta preventivo dal sito',email:email,telefono:form.telefono?form.telefono.value:'',pagina:location.pathname})})
+  .then(function(r){return r.json()}).then(function(r){if(!r.success)throw 0;form.reset();m.textContent='Richiesta inviata. Ti rispondiamo entro 24 ore.'})
+  .catch(function(){m.innerHTML='Invio non riuscito. Scrivici a <a href="mailto:luca@studiodigitalitalia.it">luca@studiodigitalitalia.it</a> o al 351 585 4466.'}).then(function(){b.disabled=false})}
+(function(){var f=document.getElementById('mfc');if(f)f.onsubmit=function(e){e.preventDefault();inviaRichiesta(f,document.getElementById('mec').value)}})();
+// form: invio con Web3Forms, come nell'area clienti
+$('mf').onsubmit=e=>{e.preventDefault();inviaRichiesta($('mf'),$('me').value)};
 
 if(!document.getElementById('ve'))loadMedia();
 
@@ -2017,7 +2036,7 @@ document.getElementById('veL').onclick=function(){const u=location.href.split('?
 apply();
 })();
 </script>
-<script src="assets/js/chat.js?v=202611302300" defer></script>
+<script src="assets/js/chat.js?v=202612241000" defer></script>
 
 <script>
 // D mobile: pallini per gli scorrimenti laterali + tendina servizi extra

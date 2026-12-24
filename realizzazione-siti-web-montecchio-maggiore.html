@@ -38,6 +38,15 @@
 <link rel="stylesheet" href="assets/css/dgtl.css?v=202611190831">
 <link rel="stylesheet" href="assets/css/sdi.css?v=202611190831">
 <link rel="stylesheet" href="assets/css/dgtl-d.css?v=202611190831">
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:22px;height:100%;align-content:center}
+.cal i{font-style:normal;aspect-ratio:1;border:1px solid rgba(255,255,255,.13);border-radius:6px;font-size:.62rem;color:rgba(255,255,255,.45);padding:4px 5px}
+.cal i.p{background:#0099FF;color:#fff;border-color:#0099FF}.cal i.r{background:#fff;color:#141416}.cal i.s{border-color:#0099FF;color:#5CBDFF}
+.calw{border:1px solid rgba(255,255,255,.13);border-radius:12px;background:#1b1c20;display:flex;flex-direction:column;justify-content:center}
+.calw p{padding:0 22px 18px;font-size:.78rem;color:#A6ACB3;margin:0}.calw p b{color:#fff;font-weight:600}
+.budg{border:1px solid #0099FF;border-radius:12px;padding:24px 26px;margin-top:20px;color:#D3D6DB}.budg b{color:#fff}
+@media(max-width:700px){.cal{padding:16px;gap:4px}}
+</style>
 </head>
 <body data-pal="sky" data-st="mod" data-v="A" data-c="0" data-bgp="grafite" data-cp="orig" data-ls="s" data-dark="no" data-pop="no" data-alogo="dgtl" data-acap="no" data-alay="fila" data-ahdr="c" data-astyle="c" data-asz="l" data-ahh="media" data-amov="si" data-afar="si" data-alg="si" data-fh="familjen" data-fb="dm" data-lh="chiaro" data-d="1" data-dbg="griglia" data-dled="no" data-dgrid="no" data-dgrain="si" data-dglow="no" data-pg="int">
 <svg class="bg-logos" aria-hidden="true" focusable="false"><defs>
@@ -50,7 +59,7 @@
   <div class="wrap">
     <div class="l">
       <a href="index.html" class="vb logo logo-t" id="logoH" aria-label="studio dgtl, home"><span class="logo-studio">studio</span><span class="logo-dgtl">dgtl<span class="logo-dot"></span></span></a>
-      <nav class="vb links"><a href="settori.html">Settori</a><a href="portfolio.html">Portfolio</a><a href="pacchetti.html">Pacchetti</a><a href="chi-siamo.html">Chi siamo</a><a href="faq.html">FAQ</a></nav>
+      <nav class="vb links"><a href="settori.html">Settori</a><a href="portfolio.html">Portfolio</a><a href="pacchetti.html">Pacchetti</a><a href="social-e-campagne.html">Social</a><a href="chi-siamo.html">Chi siamo</a><a href="faq.html">FAQ</a></nav>
     </div>
     <div class="r">
       <span class="socials"><a class="soc" href="https://www.linkedin.com/company/studio-digital-italia/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span>
@@ -61,7 +70,7 @@
   </div>
 </header>
 <div class="mnav" id="mnav" aria-hidden="true">
-  <a class="ml" href="settori.html">Settori</a><a class="ml" href="portfolio.html">Portfolio</a><a class="ml" href="pacchetti.html">Pacchetti</a><a class="ml" href="chi-siamo.html">Chi siamo</a><a class="ml" href="faq.html">FAQ</a>
+  <a class="ml" href="settori.html">Settori</a><a class="ml" href="portfolio.html">Portfolio</a><a class="ml" href="pacchetti.html">Pacchetti</a><a class="ml" href="social-e-campagne.html">Social e campagne</a><a class="ml" href="chi-siamo.html">Chi siamo</a><a class="ml" href="faq.html">FAQ</a>
   <div class="msoc"><a class="soc" href="https://www.linkedin.com/company/studio-digital-italia/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a></div>
   <div class="vb msec"><a href="area-plus.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Accedi all'area clienti</a></div><div class="vb mcta"><a href="index.html#contatti" class="btn btn-light">Richiedi preventivo</a></div>
 </div>
@@ -129,15 +138,15 @@
   <div class="wrap">
     <div class="ft">
       <div><a href="index.html" class="vb logo logo-b logo-ftb" aria-label="studio dgtl, home"><img src="assets/img/dgtl/studio-dgtl_chiaro.svg" alt="studio dgtl" width="160" height="41"></a><p>Siti web e SEO locale per le imprese di Vicenza e provincia.</p></div>
-      <div><h5>Sito</h5><ul><li><a href="settori.html">Settori</a></li><li><a href="realizzazione-siti-web-vicenza.html">Siti web a Vicenza</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="pacchetti.html">Pacchetti</a></li></ul></div>
+      <div><h5>Sito</h5><ul><li><a href="settori.html">Settori</a></li><li><a href="realizzazione-siti-web-vicenza.html">Siti web a Vicenza</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="pacchetti.html">Pacchetti</a></li><li><a href="social-e-campagne.html">Social e campagne</a></li></ul></div>
       <div><h5>Info</h5><ul><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="faq.html">FAQ</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="termini.html">Termini</a></li></ul></div>
       <div><h5>Contatti</h5><ul><li><a href="mailto:luca@studiodigitalitalia.it">Email</a></li><li><a href="area-plus.html">Area clienti</a></li><li><a href="https://www.linkedin.com/company/studio-digital-italia/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="realizzazione-siti-web-vicenza.html">Vicenza (VI)</a></li></ul></div>
     </div>
     <div class="fb"><span>© 2026 studio dgtl · P.IVA 04400570240</span></div>
   </div>
 </footer><!--/DGTL-FT-->
-<script src="assets/js/sdi.js?v=202611190831"></script>
-<script src="assets/js/chat.js?v=202611302300" defer></script>
+<script src="assets/js/sdi.js?v=202612241000"></script>
+<script src="assets/js/chat.js?v=202612241000" defer></script>
 <script src="assets/js/dgtl.js?v=202611190831"></script>
 </body>
 </html>
