@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it" data-v="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zfit club privato</title>
+<meta name="claude:search" content="Demo del sito di Zfit, club di allenamento privato con 250 posti a Zermeghedo. Ci si iscrive compilando una tessera del club che si anima mentre si scrive, e si guardano i render degli spazi. Tre stili selezionabili: notte nera e oro, marmo chiaro, verde foglia. Landing page palestra premium.">
+<meta name="description" content="Zfit è un club di allenamento privato a Zermeghedo: 250 posti, sala pesi, aperto dalle 5 alle 23. Apertura nella prima metà del 2027.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Zfit, club privato a Zermeghedo"><meta property="og:description" content="250 posti. Sala pesi. Dalle 5 alle 23. Apre nella prima metà del 2027."><meta property="og:image" content="assets/img/og.jpg"><meta property="og:locale" content="it_IT"><meta property="og:type" content="website">
+<!-- GO-LIVE: canonical, og:url e og:image assoluti, robots index, JSON-LD con telefono e url veri -->
+<link rel="icon" href="assets/img/favicon-32.png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<script>(function(){var v=(location.search.match(/[?&]v=([1-3])/)||[])[1];try{v=v||localStorage.getItem("zf-v")}catch(e){}if(v)document.documentElement.setAttribute("data-v",v)})()</script>
+<link rel="stylesheet" href="assets/css/style.css?r=8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ExerciseGym","name":"Zfit","description":"Club di allenamento privato con 250 posti","address":{"@type":"PostalAddress","streetAddress":"Via Don Giovanni Barella 7","addressLocality":"Zermeghedo","addressRegion":"VI","addressCountry":"IT"},"maximumAttendeeCapacity":250}</script>
+</head>
+<body>
+<div class="demo"><span>Anteprima riservata di Studio Digital Italia. Testi e contatti provvisori.</span><button type="button" data-open="info">Cosa abbiamo fatto</button></div>
+<div style="position:relative">
+<header>
+ <a class="logo" href="#top" aria-label="Zfit, inizio pagina"><img class="lg-d" src="assets/img/zfit-simbolo-oro.svg" alt="" width="52" height="57"><img class="lg-l" src="assets/img/zfit-simbolo-nero.svg" alt="" width="52" height="57"></a>
+ <nav aria-label="Sezioni"><a href="#spazi">Gli spazi</a><a href="#programma">Cosa si fa</a><a href="#dove">Dove siamo</a><a class="btn" href="#iscriviti">Iscriviti al club</a></nav>
+</header>
+<main id="top">
+<section class="hero" aria-label="Zfit">
+ <div class="pic"><img class="ext" src="assets/img/esterno.webp" width="1448" height="1086" alt="Render dell'ingresso di Zfit di sera, con l'insegna a rombo illuminata" fetchpriority="high"><img class="int" src="assets/img/sala-pesi.webp" width="1448" height="1086" alt="Render della sala pesi di Zfit"></div>
+ <div class="txt"><h1>Dove inizi tu</h1><p>Un club di allenamento privato a Zermeghedo, con 250 posti e la sala pesi aperta dalle 5 alle 23. Apre nella prima metà del 2027.</p>
+ <div class="acts"><a class="btn" href="#iscriviti">Iscriviti al club</a><a class="btn alt" href="#spazi">Guarda gli spazi</a></div></div>
+</section>
+</main></div>
+
+<section class="club" id="iscriviti"><div class="w">
+ <div class="intro"><h2>Iscriviti al club</h2><p class="lead">Zfit non è una palestra commerciale: i soci sono al massimo 250. Compila la tua tessera, ti richiamiamo noi per completare l'iscrizione.</p></div>
+ <div class="scena" id="scena"><div class="tess" id="tess">
+  <div class="lato fronte"><div class="luce"></div><img class="lg-d" src="assets/img/zfit-simbolo-oro.svg" alt="" width="60" height="66"><img class="lg-l" src="assets/img/zfit-simbolo-nero.svg" alt="" width="60" height="66"><span class="tipo">Club privato</span><div class="nome vuoto" id="tnome">Il tuo nome</div><div class="righe"><span id="tfascia">Dalle 5 alle 23</span><span id="tint">Zermeghedo, 2027</span></div></div>
+  <div class="lato retro" aria-hidden="true"><svg id="lat" viewBox="0 0 520 328" preserveAspectRatio="xMidYMid slice"></svg><img src="assets/img/zfit-logo-rombo.svg" alt="" width="150" height="150"></div>
+ </div></div>
+ <form id="form" novalidate>
+  <ol class="passi" id="passi" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+  <div class="passo"><label class="dom" for="nome">Come ti chiami?</label><input class="campo" id="nome" name="nome" autocomplete="name" maxlength="40" placeholder="Nome e cognome" enterkeyhint="next"></div>
+  <fieldset class="passo" hidden><legend class="dom">Quando ti alleni?</legend><div class="scelte" id="fasce">
+   <label><input type="radio" name="fascia" id="f1" value="Mattina"><span>Mattina<small>dalle 5</small></span></label><label><input type="radio" name="fascia" id="f2" value="Pausa pranzo"><span>Pausa pranzo<small>a metà giornata</small></span></label><label><input type="radio" name="fascia" id="f3" value="Sera"><span>Sera<small>fino alle 23</small></span></label></div></fieldset>
+  <fieldset class="passo" hidden><legend class="dom">Cosa ti interessa?</legend><div class="scelte" id="att">
+   <label><input type="checkbox" id="a1" value="Sala pesi"><span>Sala pesi<small>dall'apertura</small></span></label><label><input type="checkbox" id="a2" value="Corsi"><span>Corsi di gruppo<small>in futuro</small></span></label><label><input type="checkbox" id="a3" value="Hyrox"><span>Hyrox<small>in futuro</small></span></label></div></fieldset>
+  <div class="passo" hidden><label class="dom" for="tel">A che numero ti chiamiamo?</label><input class="campo" id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Telefono" enterkeyhint="done">
+   <label class="ck"><input type="checkbox" id="privacy"><span>Ho letto l'<a href="privacy.html">informativa privacy</a>.</span></label>
+   <label class="ck"><input type="checkbox" id="news"><span>Voglio le novità sull'apertura (facoltativo).</span></label></div>
+  <div class="passo fine" hidden tabindex="-1"><p class="dom" id="fineh"></p><p>Nel sito vero l'iscrizione arriva al club, che ti richiama per completarla. In questa anteprima non è stato inviato nulla.</p></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="nav"><button class="btn alt" type="button" id="ind" hidden>Indietro</button><button class="btn" type="submit" id="av">Avanti</button></div>
+ </form>
+</div></section>
+
+<section class="spazi" id="spazi">
+ <div class="w head"><h2>Nero, legno e verde</h2><p class="lead">Il club è in costruzione. Questi sono i render del progetto.</p></div>
+ <div class="gal" id="gal" tabindex="0" aria-label="Render degli spazi, scorri di lato">
+  <figure><img loading="lazy" src="assets/img/sala-pesi.webp" width="1448" height="1086" alt="Render della sala pesi: pareti nere, pavimento in legno, piante e luci calde"><figcaption><b>Sala pesi</b>Pavimento in legno, luce calda e finestre su tutto un lato.</figcaption></figure>
+  <figure><img loading="lazy" src="assets/img/spogliatoio.webp" width="621" height="1000" alt="Render dell'antibagno: marmo chiaro venato d'oro e specchi illuminati"><figcaption><b>Antibagno</b>Marmo chiaro, rubinetteria oro, specchi illuminati.</figcaption></figure>
+  <figure><img loading="lazy" src="assets/img/dettaglio-rack.webp" width="568" height="530" alt="Render della zona rack con bilanciere, panche e manubri"><figcaption><b>Zona rack</b>Bilancieri, panche e manubri vicino alle finestre.</figcaption></figure>
+  <figure><img loading="lazy" src="assets/img/esterno.webp" width="1448" height="1086" alt="Render dell'ingresso di sera"><figcaption><b>Ingresso</b>Vetrate a tutta altezza e verde sulla facciata.</figcaption></figure>
+ </div>
+ <div class="gnav w"><p class="note">Render di progetto, elaborati con intelligenza artificiale.</p><button class="step" type="button" id="gp" aria-label="Immagine precedente">&#8249;</button><button class="step" type="button" id="gn" aria-label="Immagine successiva">&#8250;</button></div>
+</section>
+
+<section class="ore" id="orari" aria-labelledby="oreh">
+ <div class="foto" aria-hidden="true"><img loading="lazy" src="assets/img/sala-pesi.webp" width="1448" height="1086" alt=""><img loading="lazy" id="fuori" src="assets/img/esterno.webp" width="1448" height="1086" alt=""><i id="alba"></i><i id="tramonto"></i></div>
+ <div class="w"><h2 id="oreh">Vieni quando preferisci</h2>
+  <div class="adesso"><output id="ora" for="cursore">18:30</output><div><b id="oratit">Appena stacchi</b><p id="oratxt">Dal lavoro alla sala, senza guardare l'orologio.</p></div></div>
+  <input type="range" id="cursore" min="300" max="1380" step="15" value="1110" aria-label="Scegli un'ora tra le 5 e le 23">
+  <div class="capi"><span>Apre alle 5</span><span>Chiude alle 23</span></div></div>
+</section>
+
+<section class="prog" id="programma"><div class="w"><h2>Si parte dai pesi</h2>
+ <ol>
+  <li><span class="q">All'apertura</span><h3>Sala pesi</h3><p>Rack, bilancieri, panche, manubri e macchine. È il cuore del club dal primo giorno.</p></li>
+  <li><span class="q">In futuro</span><h3>Corsi di gruppo</h3><p>Arrivano dopo l'apertura. Il calendario si troverà in questa pagina.</p></li>
+  <li><span class="q">In futuro</span><h3>Hyrox</h3><p>Corsa e stazioni di forza, una dopo l'altra: l'allenamento per la gara di fitness al coperto.</p></li>
+ </ol></div></section>
+
+<section class="dove" id="dove"><div class="w">
+ <h2>A Zermeghedo, tra Montebello e Arzignano</h2>
+ <div><address>Via Don Giovanni Barella 7<br>36050 Zermeghedo (VI)</address><p class="note">Telefono, WhatsApp ed email: da inserire.</p>
+ <div class="acts"><a class="btn" href="#iscriviti">Iscriviti al club</a><a class="btn alt" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Don+Giovanni+Barella+7+Zermeghedo" target="_blank" rel="noopener">Apri in Google Maps</a></div></div>
+</div></section>
+
+<footer><div class="w"><img class="rombo" src="assets/img/zfit-logo-rombo.svg" alt="Logo Zfit" width="92" height="92" loading="lazy">
+ <div><p>Zfit, club privato. Ragione sociale e P.IVA: da inserire.</p><p>Demo Studio Digital Italia. Render elaborati con strumenti di intelligenza artificiale.</p></div>
+ <nav aria-label="Note legali"><a href="privacy.html">Privacy e cookie</a><button type="button" data-open="cookie">Preferenze cookie</button></nav></div></footer>
+
+<div class="dock"><button class="btn alt" type="button" id="vbtn" aria-expanded="false" aria-controls="vers">Stile: Notte</button><a class="btn" href="#iscriviti">Iscriviti al club</a></div>
+<div class="vers" id="vers" hidden><p>Versione di stile</p></div>
+
+<dialog id="info" aria-labelledby="ih"><button class="x" type="button" aria-label="Chiudi">&times;</button><div class="in"><h2 id="ih">Cosa abbiamo fatto</h2>
+ <h3>Le vostre indicazioni</h3><ul class="si">
+  <li>Un club esclusivo, non una palestra commerciale: tono, colori e iscrizione al club invece del listino.</li>
+  <li>250 posti: il numero chiuso è scritto subito, accanto all'iscrizione.</li>
+  <li>Sala pesi subito, corsi di gruppo e Hyrox più avanti.</li>
+  <li>Aperto dalle 5 alle 23.</li>
+  <li>Lancio nella prima metà del 2027.</li>
+  <li>I vostri render, con la nuova insegna Zfit all'ingresso.</li></ul>
+ <h3>Su nostro consiglio</h3><ul class="si">
+  <li>Logo ridisegnato in vettoriale dalla foto: è nitido a ogni misura, dalla scheda Google all'insegna.</li>
+  <li>Pagina pensata prima per il telefono, con il pulsante di iscrizione sempre a portata di pollice.</li>
+  <li>Iscrizione con la tessera del club: si compila in quattro passaggi e prende forma mentre scrivi.</li>
+  <li>Iscrizioni raccolte già prima dell'apertura, per arrivare al lancio con i contatti in mano.</li>
+  <li>Nessun dato sanitario nel modulo: certificati e visite si gestiscono in sede.</li></ul>
+ <h3>Cosa ci serve da voi</h3><ul class="no">
+  <li>La versione preferita: Notte, Marmo o Foglia. Si possono anche mescolare.</li>
+  <li>Se i 250 posti sono i soci totali o le presenze in sala.</li>
+  <li>Conferma di orario, giorni di apertura e indirizzo.</li>
+  <li>Come si entra nel club e se volete mostrare le quote.</li>
+  <li>Ragione sociale, P.IVA, telefono, email, social e dominio.</li>
+  <li>Il file originale del logo, se esiste.</li>
+  <li>Se avete già un accordo con Hyrox: il nome è un marchio registrato.</li></ul></div></dialog>
+
+<dialog id="cookie" aria-labelledby="ch"><button class="x" type="button" aria-label="Chiudi">&times;</button><div class="in"><h2 id="ch">Preferenze cookie</h2><p>Questa demo non usa cookie statistici. Nel sito vero Google Analytics e Microsoft Clarity partono solo se accetti.</p><div class="acts"><button class="btn alt" type="button" data-ck="Rifiutati">Rifiuta</button><button class="btn alt" type="button" data-ck="Accettati">Accetta</button></div></div></dialog>
+<div class="toast" id="toast" role="status"></div><div class="wm" aria-hidden="true"></div>
+<script src="assets/js/site.js?r=8"></script>
+</body></html>
