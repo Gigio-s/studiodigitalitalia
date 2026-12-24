@@ -288,7 +288,7 @@ body[data-v="A"][data-ahdr="c"] .nav .links a:hover::before,body[data-v="A"][dat
 body[data-v="A"][data-ahdr="c"] .nav .soc,body[data-v="A"][data-ahdr="c"] .login .btn-cli{color:#C9CCD0}
 body[data-v="A"][data-ahdr="c"] .nav .soc:hover{background:var(--c-d2);color:var(--c-l)}
 body[data-v="A"][data-ahdr="c"] .login .btn-cli:hover,body[data-v="A"][data-ahdr="c"] .login .btn-cli[aria-expanded="true"]{color:var(--c-l);border-color:#3A3D44}
-body[data-v="A"][data-ahdr="c"] .login-m{background:var(--c-l);border-color:rgba(20,20,22,.1);border-radius:4px;box-shadow:none}
+body[data-v="A"][data-ahdr="c"] .login-m{background:#fff;border-color:rgba(20,20,22,.14);border-radius:4px;box-shadow:0 20px 50px -20px rgba(0,30,70,.35)}
 body[data-v="A"][data-ahdr="c"] .login-m a{border-radius:2px}
 body[data-v="A"][data-ahdr="c"] .login-m a:hover{background:var(--c-g)}
 body[data-v="A"][data-ahdr="c"] .nav .r .btn-light{background:var(--c-l);color:var(--c-d);border-color:var(--c-l);border-radius:4px}
