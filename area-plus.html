@@ -1120,10 +1120,13 @@ function showProp(c, scroll, preview){
   $('#prMsg').hidden = !P.messaggio; $('#prMsg').innerHTML = P.messaggio ? `<p>${esc(P.messaggio).replace(/\n/g, '<br>')}</p><span>Luca, studio dgtl</span>` : '';
   const D = c.demo || [];
   // se il nome della demo inizia con "Presentazione" la pagina parla di presentazione, non di demo del sito
-  const isPres = d => /^presentazione/i.test(d.nome || ''), PRES = D.some(isPres);
-  $('#prTit').textContent = PRES ? 'ecco la presentazione preparata per te' : 'ecco il sito pensato per te';
+  const isPdf = d => d.tipo === 'preventivo' || /\.pdf($|[?#])/i.test(d.url || '');
+  const isPres = d => !isPdf(d) && /^presentazione/i.test(d.nome || ''), PREV = D.some(isPdf), PRES = D.some(isPres) && !PREV;
+  // con un preventivo (PDF) la pagina parla di proposta: demo del sito + preventivo + eventuale presentazione
+  $('#prTit').textContent = PREV ? 'ecco la proposta preparata per te' : PRES ? 'ecco la presentazione preparata per te' : 'ecco il sito pensato per te';
   $('#prYes').textContent = PRES ? 'Sono interessato' : 'Voglio procedere';
-  $('#prDemo').innerHTML = D.length ? D.map(d => `<article class="pr-d"><div class="pr-shot" ${d.img ? `style="background-image:url('${esc(d.img)}')"` : ''}>${d.img ? '' : `<span>${esc((d.nome || '?').charAt(0))}</span>`}<em>${isPres(d) ? 'La presentazione' : 'La tua demo'}</em></div><div class="pr-db"><h3>${esc(d.nome)}</h3><p class="ar-muted">${isPres(d) ? 'Aprila da computer o da telefono: trovi cosa possiamo fare per te, con i prezzi e i nostri lavori.' : 'Aprila da computer e da telefono e provala come se fosse già online.'}</p>${d.url ? `<a class="btn-main" href="${esc(d.url)}" target="_blank" rel="noopener">${isPres(d) ? 'Apri la presentazione' : 'Apri la tua demo'}</a>` : '<span class="btn-sm dis">In preparazione</span>'}</div></article>`).join('') : '<div class="empty-box">La tua demo è in preparazione: ti avvisiamo appena è pronta.</div>';
+  const KIND = d => isPdf(d) ? ['Il preventivo', 'Il preventivo completo, con le proposte e il dettaglio dei prezzi. Puoi scaricarlo e stamparlo.', 'Apri il preventivo'] : isPres(d) ? ['La presentazione', 'Aprila da computer o da telefono: trovi cosa possiamo fare per te, con i prezzi e i nostri lavori.', 'Apri la presentazione'] : ['La tua demo', 'Aprila da computer e da telefono e provala come se fosse già online.', 'Apri la tua demo'];
+  $('#prDemo').innerHTML = D.length ? D.map(d => `<article class="pr-d"><div class="pr-shot" ${d.img ? `style="background-image:url('${esc(d.img)}')"` : ''}>${d.img ? '' : `<span>${esc((d.nome || '?').charAt(0))}</span>`}<em>${KIND(d)[0]}</em></div><div class="pr-db"><h3>${esc(d.nome)}</h3><p class="ar-muted">${KIND(d)[1]}</p>${d.url ? `<a class="btn-main" href="${esc(d.url)}" target="_blank" rel="noopener">${KIND(d)[2]}</a>` : '<span class="btn-sm dis">In preparazione</span>'}</div></article>`).join('') : '<div class="empty-box">La tua demo è in preparazione: ti avvisiamo appena è pronta.</div>';
   $('#prPack').textContent = PRES ? 'La proposta in breve' : (PACKN[P.pacchetto] || P.pacchetto || 'Sito su misura');
   $('#prPrezzo').textContent = P.prezzo || ''; $('#prCanone').textContent = P.canone || ''; $('#prPrezzo').parentNode.hidden = !P.prezzo && !P.canone;
   $('#prInc').innerHTML = (P.include || []).map(x => `<li>${esc(x)}</li>`).join('');
